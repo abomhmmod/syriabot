@@ -1,7 +1,7 @@
 {
  "cache": {
   "lirascope": {
-   "at": "2026-12-01T19:16+03:00",
+   "at": "2026-12-01T20:20+03:00",
    "data": {
     "market": {
      "AED": {
@@ -160,11 +160,11 @@
      "22K": 106.0,
      "24K": 120.5
     },
-    "usdt_usd": 0.99910687
+    "usdt_usd": 0.99918971
    }
   },
   "sptoday": {
-   "at": "2026-12-01T19:16+03:00",
+   "at": "2026-12-01T20:20+03:00",
    "data": {
     "market": {
      "USD": {
@@ -197,7 +197,7 @@
    }
   },
   "cbs": {
-   "at": "2026-12-01T19:16+03:00",
+   "at": "2026-12-01T20:21+03:00",
    "data": {
     "date": "2026-12-01",
     "rates": {
@@ -213,7 +213,7 @@
    }
   },
   "sytra": {
-   "at": "2026-12-01T19:16+03:00",
+   "at": "2026-12-01T20:21+03:00",
    "data": {
     "unit": "الليرة السورية الجديدة",
     "fuel": {
@@ -254,11 +254,11 @@
      "date": "2026-12-01",
      "page": "https://jihat.org/prices/usd"
     },
-    "generated_at": "2026-12-01T16:16:49+00:00"
+    "generated_at": "2026-12-01T17:21:13+00:00"
    }
   },
   "prayer": {
-   "at": "2026-12-01T19:19+03:00",
+   "at": "2026-12-01T20:23+03:00",
    "data": {
     "date": "2026-12-01",
     "method": "Ministry of Awqaf, Islamic Affairs and Holy Places, Jordan",
@@ -302,7 +302,7 @@
    }
   },
   "pma": {
-   "at": "2026-12-01T18:15+03:00",
+   "at": "2026-12-01T20:21+03:00",
    "data": {
     "at": "2026-12-01 09:13:47",
     "g24": {
@@ -375,7 +375,7 @@
       "sell_old": 43.0
      }
     },
-    "ounce": 3661.050049
+    "ounce": 3610.600098
    }
   }
  },
@@ -384,10 +384,10 @@
   "sptoday": 0,
   "cbs": 0,
   "sytra": 0,
-  "weather": 0,
+  "weather": 1,
   "prayer": 0,
   "wfp": 0,
-  "pma": 1
+  "pma": 0
  },
  "adopted": {
   "gasoline_95": {
@@ -993,64 +993,64 @@
   }
  },
  "started": true,
- "last_run": "2026-12-01T19:16:44+03:00",
+ "last_run": "2026-12-01T20:20:17+03:00",
  "news": {
   "tg": {
    "bunatmoad": 523,
    "hamaendowments": 2204,
-   "syrararmy": 698,
+   "syrararmy": 699,
    "idlibgov1": 34199,
    "hasakahmd": 17004,
    "raqqaagov1": 3709,
    "sweidagov1": 12937,
    "quneitragov1": 6064,
-   "latakiagov1": 21210,
-   "aleppogov1": 15349,
+   "latakiagov1": 21211,
+   "aleppogov1": 15350,
    "hamagov1": 25448,
    "homsgov1": 8968,
    "daraagov1": 10836,
-   "damascusgov1": 16570,
-   "deirezzorgov1": 15839,
-   "rdamascusgov1": 18870,
+   "damascusgov1": 16571,
+   "deirezzorgov1": 15845,
+   "rdamascusgov1": 18871,
    "tartusgov1": 26088,
    "homsculture": 930,
    "mhd_alskaf": 167,
    "moisyriaspox": 1125,
-   "qtdmoisy": 1030,
+   "qtdmoisy": 1031,
    "dedmoisy": 854,
    "symoiitacp": 684,
    "syrianairlinesgo": 520,
-   "syhioc": 49,
+   "syhioc": 53,
    "syrgaca": 4197,
    "syrgabc": 5709,
-   "sycofcai": 2212,
+   "sycofcai": 2222,
    "ecleansy": 9943,
    "hamahelth": 8083,
    "sycbos": 5754,
    "syrianlagov": 6929,
    "gsvsbshsn": 386,
    "mopwah": 2125,
-   "symofe": 11512,
-   "symolaae": 15777,
-   "symoigov": 71140,
+   "symofe": 11513,
+   "symolaae": 15778,
+   "symoigov": 71141,
    "symoeai": 8572,
    "syrmoegov": 2294,
    "symoheasr": 14073,
    "symoad": 10075,
    "syrsmoc": 5286,
-   "syrianmoi": 31933,
+   "syrianmoi": 31940,
    "syrmofa": 6532,
    "sysmoft": 1992,
    "symosaal": 9301,
-   "syrmofh": 17509,
-   "syrmofe": 13020,
+   "syrmofh": 17510,
+   "syrmofe": 13021,
    "symoeadm": 9948,
    "syrmofj": 3903,
-   "syrmoff": 10326,
+   "syrmoff": 10334,
    "syrsmot": 11869,
-   "alekhbariahsy": 242967,
-   "sana_gov": 193182,
-   "alsouriyatv": 13080,
+   "alekhbariahsy": 242973,
+   "sana_gov": 193185,
+   "alsouriyatv": 13087,
    "sypresidency": 2875,
    "sy_defense": 2241,
    "z_hama_z": 4335,
@@ -1068,25 +1068,25 @@
    "syrianGASP": 294,
    "SecSyria": 1038,
    "gdca_sy": 832,
-   "fedaa7": 100290,
+   "fedaa7": 100292,
    "mashf_alwatani_hama": 1788,
    "CivilAffairsSy": 548,
    "SyrianVirtualUniversity": 1274,
    "syriatel": 9409,
    "syncftj": 1333,
-   "MasyafGov1": 3716,
+   "MasyafGov1": 3724,
    "alsuwria_lilhubub_hama": 191,
    "symocait": 8262,
    "syria_hajj": 3760,
    "HamaEngineersSyndicate": 560,
    "sycaffc": 616,
-   "syrianmofaex1": 4110,
+   "syrianmofaex1": 4117,
    "altarbia_hama": 2150,
    "generalcommissionfortaxesandfees": 331,
    "alsiyaha_hama": 702,
    "syrmoyas": 4940,
    "almawarid_almayiya_hama": 385,
-   "HaamaMD": 2496,
+   "HaamaMD": 2497,
    "dgam_sy": 736,
    "synafmp": 558,
    "agrighab": 1594,
@@ -1095,16 +1095,6 @@
   },
   "rss": {
    "sana": [
-    "https://sana.sy/?p=2647232",
-    "https://sana.sy/?p=2647245",
-    "https://sana.sy/?p=2647285",
-    "https://sana.sy/?p=2647273",
-    "https://sana.sy/?p=2647250",
-    "https://sana.sy/?p=2647223",
-    "https://sana.sy/?p=2645803",
-    "https://sana.sy/?p=2647179",
-    "https://sana.sy/?p=2647328",
-    "https://sana.sy/?p=2647327",
     "https://sana.sy/?p=2647331",
     "https://sana.sy/?p=2647323",
     "https://sana.sy/?p=2647303",
@@ -1694,7 +1684,17 @@
     "https://sana.sy/?p=2650486",
     "https://sana.sy/?p=2650473",
     "https://sana.sy/?p=2650478",
-    "https://sana.sy/?p=2650465"
+    "https://sana.sy/?p=2650465",
+    "https://sana.sy/?p=2650581",
+    "https://sana.sy/?p=2650586",
+    "https://sana.sy/?p=2650582",
+    "https://sana.sy/?p=2650578",
+    "https://sana.sy/?p=2650579",
+    "https://sana.sy/?p=2650563",
+    "https://sana.sy/?p=2650564",
+    "https://sana.sy/?p=2650571",
+    "https://sana.sy/?p=2650566",
+    "https://sana.sy/?p=2650534"
    ],
    "fedaa": [
     "https://fedaa.alwehda.gov.sy/?p=132104",
@@ -2209,7 +2209,10 @@
     "https://alwatan.sy/?p=2491447",
     "https://alwatan.sy/?p=2491465",
     "https://alwatan.sy/?p=2491460",
-    "https://alwatan.sy/?p=2491456"
+    "https://alwatan.sy/?p=2491456",
+    "https://alwatan.sy/?p=2491474",
+    "https://alwatan.sy/?p=2491470",
+    "https://alwatan.sy/?p=2491467"
    ],
    "enab": [
     "https://www.enabbaladi.net/?p=834640",
@@ -2455,7 +2458,7 @@
   "silver_buy": 230.0,
   "platinum_sell": 7200.0,
   "platinum_buy": 6700.0,
-  "ounce_usd": 3661.050049
+  "ounce_usd": 3610.600098
  },
  "extract": {
   "queue": [],
