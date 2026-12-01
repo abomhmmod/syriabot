@@ -1,7 +1,7 @@
 {
  "cache": {
   "lirascope": {
-   "at": "2026-12-01T21:24+03:00",
+   "at": "2026-12-01T22:25+03:00",
    "data": {
     "market": {
      "AED": {
@@ -160,11 +160,11 @@
      "22K": 106.0,
      "24K": 120.5
     },
-    "usdt_usd": 0.99902037
+    "usdt_usd": 0.99894058
    }
   },
   "sptoday": {
-   "at": "2026-12-01T21:24+03:00",
+   "at": "2026-12-01T22:25+03:00",
    "data": {
     "market": {
      "USD": {
@@ -197,7 +197,7 @@
    }
   },
   "cbs": {
-   "at": "2026-12-01T21:24+03:00",
+   "at": "2026-12-01T22:27+03:00",
    "data": {
     "date": "2026-12-01",
     "rates": {
@@ -213,7 +213,7 @@
    }
   },
   "sytra": {
-   "at": "2026-12-01T21:24+03:00",
+   "at": "2026-12-01T22:27+03:00",
    "data": {
     "unit": "الليرة السورية الجديدة",
     "fuel": {
@@ -254,11 +254,11 @@
      "date": "2026-12-01",
      "page": "https://jihat.org/prices/usd"
     },
-    "generated_at": "2026-12-01T18:24:37+00:00"
+    "generated_at": "2026-12-01T19:27:15+00:00"
    }
   },
   "prayer": {
-   "at": "2026-12-01T21:24+03:00",
+   "at": "2026-12-01T22:27+03:00",
    "data": {
     "date": "2026-12-01",
     "method": "Ministry of Awqaf, Islamic Affairs and Holy Places, Jordan",
@@ -278,9 +278,9 @@
    }
   },
   "weather": {
-   "at": "2026-12-01T21:24+03:00",
+   "at": "2026-12-01T22:27+03:00",
    "data": {
-    "now": 11.1,
+    "now": 10.5,
     "days": [
      {
       "date": "2026-12-01",
@@ -302,7 +302,7 @@
    }
   },
   "pma": {
-   "at": "2026-12-01T21:24+03:00",
+   "at": "2026-12-01T22:27+03:00",
    "data": {
     "at": "2026-12-01 09:13:47",
     "g24": {
@@ -375,7 +375,7 @@
       "sell_old": 43.0
      }
     },
-    "ounce": 3600.429932
+    "ounce": 3606.540039
    }
   }
  },
@@ -993,27 +993,27 @@
   }
  },
  "started": true,
- "last_run": "2026-12-01T21:24:31+03:00",
+ "last_run": "2026-12-01T22:25:27+03:00",
  "news": {
   "tg": {
    "bunatmoad": 523,
    "hamaendowments": 2204,
    "syrararmy": 699,
-   "idlibgov1": 34209,
-   "hasakahmd": 17004,
+   "idlibgov1": 34216,
+   "hasakahmd": 17006,
    "raqqaagov1": 3710,
-   "sweidagov1": 12937,
+   "sweidagov1": 12942,
    "quneitragov1": 6064,
-   "latakiagov1": 21211,
+   "latakiagov1": 21212,
    "aleppogov1": 15350,
    "hamagov1": 25448,
-   "homsgov1": 8968,
-   "daraagov1": 10837,
-   "damascusgov1": 16573,
+   "homsgov1": 8974,
+   "daraagov1": 10842,
+   "damascusgov1": 16574,
    "deirezzorgov1": 15845,
    "rdamascusgov1": 18872,
    "tartusgov1": 26088,
-   "homsculture": 930,
+   "homsculture": 931,
    "mhd_alskaf": 167,
    "moisyriaspox": 1125,
    "qtdmoisy": 1031,
@@ -1022,7 +1022,7 @@
    "syrianairlinesgo": 520,
    "syhioc": 53,
    "syrgaca": 4197,
-   "syrgabc": 5709,
+   "syrgabc": 5710,
    "sycofcai": 2222,
    "ecleansy": 9949,
    "hamahelth": 8083,
@@ -1030,27 +1030,27 @@
    "syrianlagov": 6929,
    "gsvsbshsn": 386,
    "mopwah": 2125,
-   "symofe": 11513,
+   "symofe": 11526,
    "symolaae": 15778,
    "symoigov": 71141,
    "symoeai": 8572,
    "syrmoegov": 2294,
    "symoheasr": 14073,
    "symoad": 10075,
-   "syrsmoc": 5286,
-   "syrianmoi": 31940,
+   "syrsmoc": 5288,
+   "syrianmoi": 31941,
    "syrmofa": 6533,
-   "sysmoft": 1992,
+   "sysmoft": 1993,
    "symosaal": 9301,
-   "syrmofh": 17510,
-   "syrmofe": 13022,
-   "symoeadm": 9948,
+   "syrmofh": 17531,
+   "syrmofe": 13023,
+   "symoeadm": 9957,
    "syrmofj": 3903,
    "syrmoff": 10344,
    "syrsmot": 11869,
-   "alekhbariahsy": 242990,
-   "sana_gov": 193206,
-   "alsouriyatv": 13088,
+   "alekhbariahsy": 242999,
+   "sana_gov": 193212,
+   "alsouriyatv": 13098,
    "sypresidency": 2883,
    "sy_defense": 2241,
    "z_hama_z": 4335,
@@ -1058,7 +1058,7 @@
    "HamaEmergency": 1191,
    "alriyada_hama": 205,
    "makhabiz_hama": 148,
-   "HamaUniversity2014": 1195,
+   "HamaUniversity2014": 1196,
    "hamah_medical_association": 2201,
    "HamaChamberOfIndustry": 2140,
    "jewelers2021": 1902,
@@ -1068,13 +1068,13 @@
    "syrianGASP": 294,
    "SecSyria": 1038,
    "gdca_sy": 832,
-   "fedaa7": 100297,
+   "fedaa7": 100311,
    "mashf_alwatani_hama": 1788,
    "CivilAffairsSy": 548,
    "SyrianVirtualUniversity": 1274,
    "syriatel": 9409,
    "syncftj": 1333,
-   "MasyafGov1": 3725,
+   "MasyafGov1": 3735,
    "alsuwria_lilhubub_hama": 191,
    "symocait": 8269,
    "syria_hajj": 3760,
@@ -1082,35 +1082,20 @@
    "sycaffc": 616,
    "syrianmofaex1": 4120,
    "altarbia_hama": 2150,
-   "generalcommissionfortaxesandfees": 331,
+   "generalcommissionfortaxesandfees": 336,
    "alsiyaha_hama": 702,
-   "syrmoyas": 4940,
+   "syrmoyas": 4943,
    "almawarid_almayiya_hama": 385,
    "HaamaMD": 2497,
    "dgam_sy": 736,
    "synafmp": 563,
    "agrighab": 1594,
    "hamachamber": 1773,
-   "kahraba_hama": 2111
+   "kahraba_hama": 2111,
+   "barid_hama": 105
   },
   "rss": {
    "sana": [
-    "https://sana.sy/?p=2647410",
-    "https://sana.sy/?p=2647382",
-    "https://sana.sy/?p=2647395",
-    "https://sana.sy/?p=2647387",
-    "https://sana.sy/?p=2647388",
-    "https://sana.sy/?p=2647478",
-    "https://sana.sy/?p=2647437",
-    "https://sana.sy/?p=2647453",
-    "https://sana.sy/?p=2647423",
-    "https://sana.sy/?p=2647447",
-    "https://sana.sy/?p=2647442",
-    "https://sana.sy/?p=2647425",
-    "https://sana.sy/?p=2647435",
-    "https://sana.sy/?p=2647421",
-    "https://sana.sy/?p=2647427",
-    "https://sana.sy/?p=2647407",
     "https://sana.sy/?p=2647439",
     "https://sana.sy/?p=2647522",
     "https://sana.sy/?p=2647524",
@@ -1694,7 +1679,23 @@
     "https://sana.sy/?p=2650625",
     "https://sana.sy/?p=2650626",
     "https://sana.sy/?p=2650594",
-    "https://sana.sy/?p=2650592"
+    "https://sana.sy/?p=2650592",
+    "https://sana.sy/?p=2650790",
+    "https://sana.sy/?p=2650565",
+    "https://sana.sy/?p=2650747",
+    "https://sana.sy/?p=2650780",
+    "https://sana.sy/?p=2650762",
+    "https://sana.sy/?p=2650764",
+    "https://sana.sy/?p=2650760",
+    "https://sana.sy/?p=2650746",
+    "https://sana.sy/?p=2650748",
+    "https://sana.sy/?p=2650708",
+    "https://sana.sy/?p=2650721",
+    "https://sana.sy/?p=2650736",
+    "https://sana.sy/?p=2650622",
+    "https://sana.sy/?p=2650735",
+    "https://sana.sy/?p=2650639",
+    "https://sana.sy/?p=2650667"
    ],
    "fedaa": [
     "https://fedaa.alwehda.gov.sy/?p=132104",
@@ -2220,7 +2221,10 @@
     "https://alwatan.sy/?p=2491476",
     "https://alwatan.sy/?p=2491487",
     "https://alwatan.sy/?p=2491484",
-    "https://alwatan.sy/?p=2491481"
+    "https://alwatan.sy/?p=2491481",
+    "https://alwatan.sy/?p=2491512",
+    "https://alwatan.sy/?p=2491508",
+    "https://alwatan.sy/?p=2491506"
    ],
    "enab": [
     "https://www.enabbaladi.net/?p=834640",
@@ -2466,7 +2470,7 @@
   "silver_buy": 230.0,
   "platinum_sell": 7200.0,
   "platinum_buy": 6700.0,
-  "ounce_usd": 3600.429932
+  "ounce_usd": 3606.540039
  },
  "extract": {
   "queue": [],
