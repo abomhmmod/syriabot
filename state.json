@@ -1,7 +1,7 @@
 {
  "cache": {
   "lirascope": {
-   "at": "2026-12-01T06:26+03:00",
+   "at": "2026-12-01T07:27+03:00",
    "data": {
     "market": {
      "AED": {
@@ -157,14 +157,14 @@
      "14K": 68.0,
      "18K": 90.0,
      "21K": 105.0,
-     "22K": 106.0,
+     "22K": 107.0,
      "24K": 120.5
     },
-    "usdt_usd": 0.99892254
+    "usdt_usd": 0.99876673
    }
   },
   "sptoday": {
-   "at": "2026-12-01T06:26+03:00",
+   "at": "2026-12-01T07:27+03:00",
    "data": {
     "market": {
      "USD": {
@@ -197,7 +197,7 @@
    }
   },
   "cbs": {
-   "at": "2026-12-01T06:26+03:00",
+   "at": "2026-12-01T07:27+03:00",
    "data": {
     "date": "2026-11-30",
     "rates": {
@@ -213,7 +213,7 @@
    }
   },
   "sytra": {
-   "at": "2026-12-01T06:26+03:00",
+   "at": "2026-12-01T07:27+03:00",
    "data": {
     "unit": "الليرة السورية الجديدة",
     "fuel": {
@@ -254,11 +254,11 @@
      "date": "2026-11-30",
      "page": "https://jihat.org/prices/usd"
     },
-    "generated_at": "2026-12-01T03:26:15+00:00"
+    "generated_at": "2026-12-01T04:27:21+00:00"
    }
   },
   "prayer": {
-   "at": "2026-12-01T06:26+03:00",
+   "at": "2026-12-01T07:27+03:00",
    "data": {
     "date": "2026-12-01",
     "method": "Ministry of Awqaf, Islamic Affairs and Holy Places, Jordan",
@@ -278,22 +278,22 @@
    }
   },
   "weather": {
-   "at": "2026-12-01T06:26+03:00",
+   "at": "2026-12-01T07:27+03:00",
    "data": {
-    "now": 10.8,
+    "now": 10.3,
     "days": [
      {
       "date": "2026-12-01",
-      "max": 15.7,
-      "min": 10.4,
-      "rain": 4.1,
+      "max": 16.2,
+      "min": 10.2,
+      "rain": 2.1,
       "prob": 83,
       "code": 80
      },
      {
       "date": "2026-12-02",
-      "max": 15.9,
-      "min": 9.8,
+      "max": 16.3,
+      "min": 9.7,
       "rain": 0.0,
       "prob": 18,
       "code": 45
@@ -302,7 +302,7 @@
    }
   },
   "pma": {
-   "at": "2026-12-01T06:26+03:00",
+   "at": "2026-12-01T07:27+03:00",
    "data": {
     "at": "2026-11-29 14:34:49",
     "g24": {
@@ -375,7 +375,7 @@
       "sell_old": 43.0
      }
     },
-    "ounce": 3641.050049
+    "ounce": 3658.050049
    }
   }
  },
@@ -880,12 +880,12 @@
     ]
    }
   },
-  "checked": "2026-11-30"
+  "checked": "2026-12-01"
  },
  "board": {
   "id": 2
  },
- "bulletin": "2026-11-30",
+ "bulletin": "2026-12-01",
  "days": {
   "2026-11-23": {
    "usd_sell": 152.0,
@@ -993,7 +993,7 @@
   }
  },
  "started": true,
- "last_run": "2026-12-01T06:26:08+03:00",
+ "last_run": "2026-12-01T07:26:59+03:00",
  "news": {
   "tg": {
    "bunatmoad": 520,
@@ -1048,7 +1048,7 @@
    "syrmofj": 3885,
    "syrmoff": 10326,
    "syrsmot": 11859,
-   "alekhbariahsy": 242830,
+   "alekhbariahsy": 242831,
    "sana_gov": 193116,
    "alsouriyatv": 13050,
    "sypresidency": 2875,
@@ -2413,7 +2413,7 @@
    "url": "https://t.me/alekhbariahsy/242033"
   }
  },
- "directory_day": "2026-11-30",
+ "directory_day": "2026-12-01",
  "radar": {
   "pending": {
    "1": {
@@ -2475,6 +2475,30 @@
     "via_url": "https://t.me/fedaa7/100162",
     "desc": "الحساب الرسمي لليوم الوطني السوري | عيد التحرير ٨ كانون الأول نحفظ ذاكرة الثورة، نحتفي بالنصر، ونبني معاً وطناً لجميع السوريين. syriannationalday.sy",
     "shown": 0
+   },
+   "6": {
+    "key": "site:fscc-liberation-day.vercel.app",
+    "kind": "site",
+    "value": "fscc-liberation-day.vercel.app",
+    "name": "دليل العروض المقبولة | اتحاد غرف التجارة السورية",
+    "field": "اتّصالات ودليل",
+    "link": "https://fscc-liberation-day.vercel.app/",
+    "via": "ذكره خبرٌ من محافظة درعا",
+    "via_url": "https://t.me/daraagov1/10817",
+    "desc": "",
+    "shown": 0
+   },
+   "7": {
+    "key": "site:darb-altahrir.org",
+    "kind": "site",
+    "value": "darb-altahrir.org",
+    "name": "مسير درب التحرير ٢٠٢٦ | اليوم الوطني السوري — الذكرى الثانية لتحرير سوريا",
+    "field": "أخرى",
+    "link": "https://darb-altahrir.org/",
+    "via": "ذكره خبرٌ من محافظة حمص",
+    "via_url": "https://t.me/homsgov1/8962",
+    "desc": "",
+    "shown": 0
    }
   },
   "later": {
@@ -2516,8 +2540,15 @@
    "hadi-alkrde.edu.sy": "2026-11-30",
    "tishreen.edu.sy": "2026-11-30"
   },
-  "bodies": [],
-  "news_ts": 1796011409,
+  "bodies": [
+   {
+    "name": "المحكمة الدستورية العليا وتمت إحالته ‏إلى لجنة الشؤون الدستورية والتشريعية",
+    "url": "https://sana.sy/peoples-assembly/2649869/",
+    "src": "سانا",
+    "day": "2026-12-01"
+   }
+  ],
+  "news_ts": 1796096932,
   "dir_ids": [
    "app:agents",
    "app:anjez",
@@ -3008,20 +3039,20 @@
    "site:aabdallh-zaaytr-3743105f",
    "site:aabdalmhymn-alagha-ea5c81e1",
    "site:aabdalrhmn-alshaaar-ce6a66d9",
-   "site:aakyrbat-oalbady-nyoz-3e0bb98d",
    "site:aamar-alaakad-388a17a8",
    "site:aamr-yhy-25dc4361",
    "site:aamran-lldrasat-e2dea425",
    "site:aanb-bldy-7269242a",
    "site:aayadat-altghthy-albrytany-9634d158",
+   "site:afdny-b3657505",
    "site:akadymy-hsob-cb6715b0",
    "site:akadymy-mkhtar-aldoly-0e46fb33",
    "site:alakhbary-alsory-0573c0fb",
+   "site:algaly-alsory-fy-fnlnda-252c4430",
    "site:algamaa-alaftrady-alsory-888420e2",
    "site:alghaz-almrkzy-llrkab-almaly-0a42fae6",
    "site:algmaay-alsory-lthoaky-altaaam-fdfb5e75",
    "site:algmhory-6c999dc5",
-   "site:alhoy-albsry-llgmhory-alaarby-alsory-c2413f80",
    "site:alhyy-alaaam-alsory-llktab-75ea5b03",
    "site:alhyy-alaaam-lltdryb-alsyahy-oalfndky-b72cf7cf",
    "site:alhyy-almrkzy-llrkab-oaltftysh-017f1260",
@@ -3034,11 +3065,9 @@
    "site:almktb-alryasy-lldktor-nathm-alkdsy-97230adf",
    "site:almosoaa-aldmshky-cdcb816d",
    "site:almoss-alaaam-llaskan-f16da1f4",
-   "site:almoss-alaaam-lnkl-otozyaa-alkhrbaaa-4bea79ce",
    "site:almoss-alalmany-alsory-llbhth-alaalmy-f10084e2",
    "site:almrkz-alotny-llarsad-algoy-8a8ec435",
    "site:alngah-lltkanat-alhyoy-d0c83ce4",
-   "site:alshrk-alaaam-lkhrbaaa-mhafth-dmshk-68df0814",
    "site:alsory-llbtrol-a1a2ae85",
    "site:alsory-lltyran-4e11f623",
    "site:althakr-alsory-1bebd3f5",
@@ -3055,6 +3084,7 @@
    "site:athaaa-dmshk-908e19bc",
    "site:athad-ghrf-altgar-alsory-28613066",
    "site:atlb-hkk-8376e4bb",
+   "site:ay-ktab-c11dd70a",
    "site:aydyoryka-fbf9ac46",
    "site:baayd-0ee7c9d5",
    "site:balaalm-bdna-naamrha-9af7d7a5",
@@ -3065,25 +3095,25 @@
    "site:boab-altak-almtgdd-fy-sory-03f4bc77",
    "site:boab-khdmat-altak-alalktrony-ltkdym-tlbat-trakhys-mhtat-alokod-7ec74043",
    "site:boab-mfadlat-aldrasat-alaalya-a52b6031",
+   "site:boab-sory-llaaamal-33274349",
    "site:bru-55e6af34",
    "site:bsm-ozyton-af6ca3f8",
    "site:bykalyka-f506c119",
    "site:byksl-bydya-21104dcc",
    "site:byy-sorya-188845ff",
-   "site:catalyst-technologies-72580f84",
    "site:cloudev-b83b6fec",
    "site:color-point-fbc70f8b",
-   "site:dash-llhlol-altkny-2a3c47ab",
    "site:dbas-24ce5214",
    "site:devign-creatives-62899428",
    "site:dhlyz-ba11ec95",
+   "site:dktor-bok-doctor-book-476ff66c",
+   "site:dlyl-sorya-alshaml-11cdea36",
    "site:dlylk-9abb8936",
    "site:dlylo-83957ced",
    "site:dygytal-14-2ca3ed24",
    "site:dygytal-sory-b5dea2d9",
    "site:emome-aymomy-396e214d",
    "site:evlnu-gameworks-d279788f",
-   "site:fady-alhloany-a115eef7",
    "site:fbai-tech-lab-a59b9ea3",
    "site:feeqdesign-68a3fc24",
    "site:fgr-alkhyal-1bff2967",
@@ -3094,9 +3124,9 @@
    "site:gamaa-alfrat-acd5384d",
    "site:gamaa-alhoash-alkhas-775fead9",
    "site:gamaa-alyrmok-alkhas-2d63f698",
+   "site:gamaaty-24fa073c",
    "site:game-sandwich-studio-7785aada",
    "site:geniusx-all-in-one-business-platform-227428e5",
-   "site:ghaith-ventures-001da54b",
    "site:ghrf-snaaa-dmshk-oryfha-42d5ed1f",
    "site:ghrf-snaaa-hlb-dd06810f",
    "site:ghrf-tgar-dmshk-1ab3e7e9",
@@ -3105,14 +3135,16 @@
    "site:glal-hylany-579d5bd1",
    "site:gmaay-alayady-albydaaa-5111448f",
    "site:gmaay-altalf-c280bb7a",
-   "site:gmaay-hlal-alkds-27f652a0",
    "site:go360-agency-184b1eda",
+   "site:gory-shat-joory-chat-fa7cf76f",
+   "site:grd-jard-fd80b887",
    "site:gryd-msdr-7622b0e6",
    "site:hady-alahmd-53356c19",
    "site:han-alshaaraaa-995f443e",
    "site:hdad-dyzaynz-ee6bc1ed",
    "site:hkay-ma-anhkt-a9faaf7f",
    "site:hla-sorya-08ee1198",
+   "site:hml-son-llaadal-alagtmaaay-cae352d3",
    "site:hms-drym-fady-ahmd-3a225e01",
    "site:hmz-rbah-de1777c1",
    "site:hosb-18b321fa",
@@ -3131,14 +3163,15 @@
    "site:kfa-consultants-for-design-build-84f4fbc2",
    "site:khald-agha-17aab9ed",
    "site:khmsat-f541fadc",
+   "site:klybat-clippat-0bddaa95",
    "site:ktaby-157db4e7",
-   "site:ktb-alamn-alsybrany-b7b04ba3",
    "site:ky-fayndr-fdb1df57",
    "site:lhgty-788a4355",
    "site:lynks-alyom-b95f81fd",
    "site:maatz-dot-nt-8cd23ab5",
    "site:mando-ai-6548e1f4",
    "site:mbadr-knoat-aaaad-aaamar-sorya-cda790f9",
+   "site:mdon-aamr-albyk-7188eb8f",
    "site:mdon-albkhary-0652de80",
    "site:mdon-asalny-d74d8098",
    "site:mdon-mtark-almoslly-61d5b70b",
@@ -3146,32 +3179,26 @@
    "site:mdon-oayl-alaaloany-054bc21a",
    "site:mdon-rdyf-f1c0c9b8",
    "site:mdon-tryfyat-9be31ced",
-   "site:mdyn-dyr-alzor-f9b90f3a",
    "site:mdyry-alhg-oalaamr-ef5c4859",
    "site:mdyry-aokaf-dmshk-a8fea092",
    "site:mfadl-alkbol-algamaay-ef906ec5",
    "site:mhfth-althk-alalktrony-4842e598",
    "site:mhmd-alaamar-2e9ed80e",
+   "site:mhmd-alahmd-37743b4e",
    "site:mhmd-alnsyrat-3624514b",
    "site:mhmd-hany-sbagh-c0ccb498",
    "site:mhmd-hgazy-08f82bc7",
    "site:mhmd-khyat-0b308794",
    "site:mhmd-ktyb-alshykhany-fe8012e2",
    "site:mhsn-almstf-16b071d7",
-   "site:mktb-alhdyan-llmhama-818f04bc",
-   "site:mktb-alkhyr-0339cf01",
    "site:mnafth-ports-1f8f60c5",
    "site:mns-adar-althro-alhyoany-fy-sorya-c8b00c13",
    "site:mns-altoasl-maa-ozar-alsh-6ce26a38",
    "site:mns-asdar-braaa-althm-aldryby-0556b85e",
-   "site:mns-bna-3b379834",
    "site:mns-ghyath-almns-alotny-ladar-alhtol-almtry-fy-sorya-30c8f550",
-   "site:mns-hgz-adoar-astlam-alakmah-99894c9a",
-   "site:mns-oaay-de0aa776",
    "site:mns-trkyz-d7701546",
    "site:mns-tryky-altaalymy-ac8cf015",
    "site:mntd-althor-alsory-f600ca3d",
-   "site:mnthm-bnfsg-6b8171de",
    "site:mnthm-mars-591f894b",
    "site:mnthm-soar-942c22e5",
    "site:mnyr-aldkak-14678809",
@@ -3187,19 +3214,18 @@
    "site:mrkz-alhoar-alsory-c2c7c71c",
    "site:mrkz-almnaksat-alsory-f05f7638",
    "site:mrkz-nbras-4d7be5f7",
-   "site:mrsd-alshbkat-alsyasy-oalaktsady-albrnamg-alsory-fa4dadeb",
    "site:msak-f5034386",
    "site:msrf-sory-almrkzy-e61e324b",
    "site:mstkl-a9d2d089",
    "site:mtgr-do-ahmr-9f449282",
    "site:mtor-albrmgyat-aabd-alkadr-trab-rfaaay-d0d34c70",
    "site:mytro-brazyl-a2c8a541",
-   "site:nbras-abo-althhb-47a901fa",
    "site:nkshat-1980c7a4",
    "site:nor-sorya-9cf4fb7a",
    "site:ohd-daam-alastkrar-11f1299a",
    "site:okal-alanbaaa-alsory-sana-ee07ff15",
    "site:orak-almntd-alsyasy-alsory-945f2ee9",
+   "site:oslat-b83d0b91",
    "site:osyt-12827dca",
    "site:oynk-8bc1a886",
    "site:ozar-aladar-almhly-oalbyy-340ea08e",
@@ -3229,7 +3255,6 @@
    "site:shrk-soa-lldaaay-oalaaalan-e3e236b1",
    "site:skratsh-studio-3f2d61fa",
    "site:sktaash-3e030dc3",
-   "site:sktaash-kyds-0352f541",
    "site:smartware-technologies-0df1dd69",
    "site:snaaa-sory-syrian-industry-platform-da868cdb",
    "site:sndok-altnmy-alsory-84688557",
@@ -3245,7 +3270,6 @@
    "site:symfonix-ebaa6038",
    "site:syran-29169c8c",
    "site:syria-crowd-syrya-kraod-5f8705b6",
-   "site:syria-way-a4931539",
    "site:syrian-startup-ecosystem-map-668d504c",
    "site:syrianlancer-f05f17a9",
    "site:syrim-72e71c2b",
@@ -3253,11 +3277,13 @@
    "site:thaura-thor-a8d21a46",
    "site:the-aleppo-project-05c0219e",
    "site:tkafl-alnmsa-a0dd2957",
-   "site:tktyt-00a7ade6",
    "site:tofyr-holnda-8d1b5b21",
    "site:tosyria-3b409e8a",
    "site:toyt-kod-2d428f9c",
+   "site:tykt-shob-sorya-c5181979",
+   "site:unblock-syria-sorya-bdon-kyod-209964f4",
    "site:untold-coffee-c3a8f879",
+   "site:visa-to-syria-104f800f",
    "site:yda-byd-llaghath-oaltnmy-417561be",
    "site:yla-syrya-nyoz-c508190b",
    "site:yory-aldndshy-e3529c8e",
@@ -3294,6 +3320,7 @@
    "academy.hsoub.com",
    "aci.org.sy",
    "aec.gov.sy",
+   "afid.me",
    "agrobank.gov.sy",
    "ahmedtate.org",
    "aiu.edu.sy",
@@ -3355,9 +3382,11 @@
    "cbs-cards.com",
    "ccdcp.net",
    "cfssyria.sy",
+   "children-hospital.edu.sy",
    "chile.gob.cl",
    "civilaffair-moi.gov.sy",
    "civilaffairs-moi.gov.sy",
+   "clippat.com",
    "cloudev.net",
    "cmlc.gov.sy",
    "cofc.gov.sy",
@@ -3382,6 +3411,7 @@
    "damasradio.fm",
    "dandashi.de",
    "daraa.gov.sy",
+   "darb-altahrir.org",
    "dars-training.edu.sy",
    "dash-tech-solutions.com",
    "dcc.sy",
@@ -3397,6 +3427,7 @@
    "digitalsyria.sy",
    "diwan.net",
    "docstream.co",
+   "doctorbook.ai",
    "drama.gov.sy",
    "ds-fg.com",
    "dse.gov.sy",
@@ -3410,6 +3441,7 @@
    "edu-agentweb.syrian-dev.com",
    "ee.moi-sy.com",
    "egov.sy",
+   "ekitabs.com",
    "embassies.mofa.gov.sa",
    "emome.me",
    "enabbaladi.net",
@@ -3429,6 +3461,7 @@
    "flycham.com",
    "fm.gov.om",
    "fosspost.org",
+   "fscc-liberation-day.vercel.app",
    "gabc.gov.sy",
    "gaca.gov.sy",
    "gaf.gov.sy",
@@ -3436,6 +3469,7 @@
    "gamesandwich.fun",
    "gasp.gov.sy",
    "gastrosyr.com",
+   "gatesyria.com",
    "gc-tht.edu.sy",
    "gcwr.gov.sy",
    "gdca.gov.sy",
@@ -3453,6 +3487,7 @@
    "h7asan.com",
    "haddadesigns.com",
    "hadealahmad.com",
+   "hadi-alkrde.edu.sy",
    "halasyria.com",
    "hama-univ.edu.sy",
    "hama.gov.sy",
@@ -3496,6 +3531,8 @@
    "itcp.gov.sy",
    "ittc-uoa.edu.sy",
    "iust.edu.sy",
+   "jard.chat",
+   "joory.chat",
    "jude.edu.sy",
    "kemlu.go.id",
    "keyfinder.net",
@@ -3551,6 +3588,7 @@
    "mofaex.gov.sy",
    "mofsyr.gov.sy",
    "moh.gov.sy",
+   "mohalahmad.com",
    "mohammad-khayata.sy",
    "mohe.gov.sy",
    "moi-mis.gov.sy",
@@ -3599,6 +3637,7 @@
    "nour-elsham.sy",
    "npd.sy",
    "octo-tech.co",
+   "omaralbeik.com",
    "omaryahya.net",
    "omrandirasat.org",
    "openstreetmap.org",
@@ -3675,6 +3714,7 @@
    "sndian.com",
    "snl.gov.sy",
    "sotour.net",
+   "soun4sy.online",
    "souriahouria.com",
    "sp-today.com",
    "spc.sy",
@@ -3711,6 +3751,7 @@
    "syriacelebrate.com",
    "syriacivildefense.org",
    "syriacrowd.sy",
+   "syriadir.com",
    "syriadirect.org",
    "syriaembassy.in",
    "syrian-airlines.net",
@@ -3765,20 +3806,26 @@
    "thawra.sy",
    "thealeppoproject.com",
    "theaters.gov.sy",
+   "tickets.ticketshop-sy.com",
+   "tishreen.edu.sy",
    "tishreen.news.sy",
    "tosyria.com",
    "traveltosyria.net",
    "tweetkod.com",
    "um.dk",
+   "unblocksyria.com",
+   "uni.sy",
    "untold.coffee",
    "uok.edu.sy",
    "var.sy",
    "violetsyria.org",
+   "visatosyria.com",
    "w3ymovement.github.io",
    "wa2elblog.wordpress.com",
    "waaee.org",
    "waaynak.com",
    "waseetapp.com",
+   "waslat.sy",
    "whitehelmets.org",
    "wiki.hsoub.com",
    "wiu.edu.sy",
@@ -3911,7 +3958,7 @@
    "thaqafa_hama",
    "z_hama_z"
   ],
-  "day": "2026-11-30",
+  "day": "2026-12-01",
   "week": "2026-W48",
   "monthly": {
    "day": "2026-11-27",
@@ -3925,6 +3972,6 @@
   "inbox_done": [
    "2026-11-27"
   ],
-  "next_num": 6
+  "next_num": 8
  }
 }
