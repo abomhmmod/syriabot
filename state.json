@@ -1,7 +1,7 @@
 {
  "cache": {
   "lirascope": {
-   "at": "2026-12-02T07:19+03:00",
+   "at": "2026-12-02T08:23+03:00",
    "data": {
     "market": {
      "AED": {
@@ -154,17 +154,17 @@
      "USD": 134.5
     },
     "gold_usd": {
-     "14K": 67.0,
+     "14K": 68.0,
      "18K": 90.0,
      "21K": 105.0,
      "22K": 106.0,
      "24K": 120.5
     },
-    "usdt_usd": 0.99882631
+    "usdt_usd": 0.99873856
    }
   },
   "sptoday": {
-   "at": "2026-12-02T07:19+03:00",
+   "at": "2026-12-02T08:23+03:00",
    "data": {
     "market": {
      "USD": {
@@ -197,7 +197,7 @@
    }
   },
   "cbs": {
-   "at": "2026-12-02T07:19+03:00",
+   "at": "2026-12-02T08:23+03:00",
    "data": {
     "date": "2026-12-01",
     "rates": {
@@ -213,7 +213,7 @@
    }
   },
   "sytra": {
-   "at": "2026-12-02T07:19+03:00",
+   "at": "2026-12-02T08:23+03:00",
    "data": {
     "unit": "الليرة السورية الجديدة",
     "fuel": {
@@ -254,11 +254,11 @@
      "date": "2026-12-01",
      "page": "https://jihat.org/prices/usd"
     },
-    "generated_at": "2026-12-02T04:19:54+00:00"
+    "generated_at": "2026-12-02T05:23:40+00:00"
    }
   },
   "prayer": {
-   "at": "2026-12-02T07:19+03:00",
+   "at": "2026-12-02T08:23+03:00",
    "data": {
     "date": "2026-12-02",
     "method": "Ministry of Awqaf, Islamic Affairs and Holy Places, Jordan",
@@ -278,9 +278,9 @@
    }
   },
   "weather": {
-   "at": "2026-12-02T07:19+03:00",
+   "at": "2026-12-02T08:23+03:00",
    "data": {
-    "now": 9.8,
+    "now": 10.0,
     "days": [
      {
       "date": "2026-12-02",
@@ -302,7 +302,7 @@
    }
   },
   "pma": {
-   "at": "2026-12-02T07:19+03:00",
+   "at": "2026-12-02T08:23+03:00",
    "data": {
     "at": "2026-12-01 09:13:47",
     "g24": {
@@ -375,7 +375,7 @@
       "sell_old": 43.0
      }
     },
-    "ounce": 3587.01001
+    "ounce": 3601.429932
    }
   }
  },
@@ -1005,7 +1005,7 @@
   }
  },
  "started": true,
- "last_run": "2026-12-02T07:19:50+03:00",
+ "last_run": "2026-12-02T08:23:28+03:00",
  "news": {
   "tg": {
    "bunatmoad": 523,
@@ -1076,7 +1076,7 @@
    "jewelers2021": 1902,
    "Syredcrescent": 10713,
    "damascus122021": 4565,
-   "syriapam": 9630,
+   "syriapam": 9634,
    "syrianGASP": 294,
    "SecSyria": 1038,
    "gdca_sy": 832,
@@ -1108,12 +1108,6 @@
   },
   "rss": {
    "sana": [
-    "https://sana.sy/?p=2647736",
-    "https://sana.sy/?p=2647719",
-    "https://sana.sy/?p=2647728",
-    "https://sana.sy/?p=2647717",
-    "https://sana.sy/?p=2647702",
-    "https://sana.sy/?p=2647813",
     "https://sana.sy/?p=2647789",
     "https://sana.sy/?p=2647795",
     "https://sana.sy/?p=2647802",
@@ -1707,7 +1701,13 @@
     "https://sana.sy/?p=2650810",
     "https://sana.sy/?p=2651000",
     "https://sana.sy/?p=2651003",
-    "https://sana.sy/?p=2651006"
+    "https://sana.sy/?p=2651006",
+    "https://sana.sy/?p=2651023",
+    "https://sana.sy/?p=2651020",
+    "https://sana.sy/?p=2651016",
+    "https://sana.sy/?p=2651013",
+    "https://sana.sy/?p=2651009",
+    "https://sana.sy/?p=2650959"
    ],
    "fedaa": [
     "https://fedaa.alwehda.gov.sy/?p=132104",
@@ -2501,7 +2501,7 @@
   "silver_buy": 230.0,
   "platinum_sell": 7200.0,
   "platinum_buy": 6700.0,
-  "ounce_usd": 3587.01001
+  "ounce_usd": 3601.429932
  },
  "extract": {
   "queue": [],
