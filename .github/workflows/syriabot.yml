@@ -1,4 +1,4 @@
-name: syriabot
+name: syriawatch
 
 on:
   schedule:
@@ -39,6 +39,8 @@ jobs:
       # رادار المصادر: عنوان تطبيق الويب في مشروع Apps Script ومفتاح الرفع، ليسحب ردود «أضف/تجاهل». إن غابا عمل الرادار بلا موافقات.
       SYRIA_PUSH_URL: ${{ secrets.SYRIA_PUSH_URL }}
       SYRIA_PUSH_KEY: ${{ secrets.SYRIA_PUSH_KEY }}
+      # نبضة حياة (اختياريّة): عنوان فحصٍ مثل healthchecks.io يُنادى بعد كلّ فحصٍ ناجح، فيُنبّه هو إن سكت البوت.
+      HEALTHCHECK_URL: ${{ secrets.HEALTHCHECK_URL }}
     steps:
       # آخر نسخة من الفرع لا نسخة لحظة الطلب، حتّى يرى التشغيل state.json الذي حفظه التشغيل السابق.
       - uses: actions/checkout@v7
@@ -67,6 +69,15 @@ jobs:
       - name: الفحص
         if: steps.check.outputs.ready == 'true'
         run: python3 syriabot.py ${{ inputs.send_basket == true && '--basket-now' || '' }} ${{ inputs.send_bulletin == true && '--bulletin-now' || '' }}
+
+      - name: نبضة حياة
+        if: success() && steps.check.outputs.ready == 'true'
+        run: |
+          if [ -n "$HEALTHCHECK_URL" ]; then
+            curl -fsS -m 10 --retry 3 -o /dev/null "$HEALTHCHECK_URL" && echo 'أُرسلت النبضة.' || echo 'لم تصل النبضة (لا يؤثّر في البوت).'
+          else
+            echo 'لا HEALTHCHECK_URL؛ لا نبضة.'
+          fi
 
       # إن فشل الفحص نُبّه تيليغرام مرّةً واحدة (العلامة run_failing في state.json تمنع التكرار)،
       # وأوّل تشغيلٍ ناجح بعدها يرسل «عاد بوت سوريا يعمل» ويمحوها.
