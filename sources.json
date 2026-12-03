@@ -783,6 +783,15 @@
    "tier": 1,
    "hama": false,
    "radar": "2026-11-28"
+  },
+  {
+   "id": "darbaltahrir",
+   "name": "مسير درب التحرير | Darb Al-Tahrir 2026",
+   "kind": "جهة رسميّة",
+   "tier": 1,
+   "hama": false,
+   "radar": "2026-12-03",
+   "unverified": true
   }
  ],
  "rss": [
