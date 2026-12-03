@@ -35,9 +35,14 @@
 
 ## كيف أشغّله وأوقفه
 
-- **اللوحة والنشرة (GitHub):** إيقاف: المستودع ← Actions ← `syriawatch` ← القائمة «⋯» ← **Disable workflow**. تشغيل: **Enable workflow** ثمّ **Run workflow**. (المستودع يبقى **عامًّا**: مؤقّت الانتظار `wake-60` لا يعمل في الخاصّ على الخطّة المجّانيّة.)
+- **بنقرة من المجلّد (`D:\Work\Bots\SyriaWatch`):**
+  - `افحص الآن (GitHub).cmd`: يطلب من GitHub تشغيل اللوحة والنشرة الآن ويعرض سير مهمّة الفحص في نافذة حتّى تنتهي (يحتاج إلى `gh` مسجَّل الدخول على هذا الحاسوب؛ ومهمّة `wake` بعدها تنتظر ساعةً عمدًا فلا تتابعها النافذة).
+  - `تشغيل.cmd`: يمكّن مهمّتي ويندوز «SyriaWatch Discovery» و«SyriaWatch Push»، ويسجّل ما لم يكن مسجّلًا منهما بسكربته.
+  - `إيقاف.cmd`: يعطّل المهمّتين وينهي ما يعمل منهما. لا يوقف GitHub ولا Apps Script؛ إيقافهما في البندين التاليين.
+  - `السجلّ.cmd`: يفتح `local\push.log` و`tools\discovery\monthly.log` في المفكّرة. وسجلّ جزء GitHub في تبويب **Actions**.
+- **اللوحة والنشرة (GitHub):** إيقاف: المستودع ← Actions ← `syriawatch` ← القائمة «⋯» ← **Disable workflow**. تشغيل: **Enable workflow** ثمّ **Run workflow** (أو `افحص الآن (GitHub).cmd`). (المستودع يبقى **عامًّا**: مؤقّت الانتظار `wake-60` لا يعمل في الخاصّ على الخطّة المجّانيّة.)
 - **السؤال والجواب (Apps Script):** إيقاف: المحرّر ← المؤقّتات (⏰) ← حذف مؤقّت `poll`. تشغيل: اختر `install` وانقر تشغيل. الخطوات مفصّلة في `apps-script/نشر.md`.
-- **الرفع والبحث الشهريّ (ويندوز):** تطبيق «جدولة المهامّ» (Task Scheduler) ← المهمّة ← تعطيل/تمكين. أو من PowerShell: `Disable-ScheduledTask 'SyriaWatch Push'` و`Enable-ScheduledTask 'SyriaWatch Push'` (وكذلك `'SyriaWatch Discovery'`). لإعادة تسجيلهما: `tools/push_task.ps1` و`tools/discovery/monthly_task.ps1`.
+- **الرفع والبحث الشهريّ (ويندوز):** `تشغيل.cmd` و`إيقاف.cmd` أعلاه. أو تطبيق «جدولة المهامّ» (Task Scheduler) ← المهمّة ← تعطيل/تمكين. أو من PowerShell: `Disable-ScheduledTask 'SyriaWatch Push'` و`Enable-ScheduledTask 'SyriaWatch Push'` (وكذلك `'SyriaWatch Discovery'`). لإعادة تسجيلهما: `tools/push_task.ps1` و`tools/discovery/monthly_task.ps1`.
 - **دليل الحيّ الأسبوعيّ:** من قائمة المهامّ المجدولة في تطبيق Claude.
 - **إرسال يدويّ:** Run workflow مع `send_bulletin` أو `send_basket`.
 
