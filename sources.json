@@ -742,20 +742,6 @@
    "hama": true
   },
   {
-   "id": "MasyafGov1",
-   "name": "إدارة منطقة مصياف",
-   "kind": "محافظة",
-   "tier": 1,
-   "hama": true
-  },
-  {
-   "id": "agrighab",
-   "name": "الهيئة العامة لإدارة وتطوير الغاب",
-   "kind": "هيئة أو مؤسّسة",
-   "tier": 1,
-   "hama": true
-  },
-  {
    "id": "alsiyaha_hama",
    "name": "مديرية السياحة في حماة",
    "kind": "مديرية",
