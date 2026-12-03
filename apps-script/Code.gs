@@ -1,5 +1,5 @@
 /**
- * بوت سوريا — مستقبِل السؤال والجواب (Google Apps Script).
+ * مراقب سوريا (SyriaWatch) — مستقبِل السؤال والجواب (Google Apps Script).
  *
  * مؤقّت يشغّل poll() كلّ دقيقة: يقرأ رسائل صاحب البوت من تيليغرام ويجيب عن كلّ سؤال من بيانات البوت نفسها:
  *   - state.json في المستودع: الأسعار والصرف والذهب والمواقيت والطقس وسلّة حماة.
@@ -8,8 +8,8 @@
  *   - بيانات صاحب البوت الخاصّة، من مجلّدٍ في Google Drive هذا الحساب لا من المستودع: منشورات صفحات فيسبوك وX التي
  *     يتابعها (ملفّ لكلّ يوم) ودليل حيّه. يرفعها حاسوبه إلى doPost بمفتاح. أرقام الهواتف في دليل الحيّ تُحجب عن النموذج
  *     وتُعاد في الجواب.
- * النموذج (Gemini) يصوغ الجواب من هذا السياق وحده ويذكر مصادره. وإن لم يجد شيئًا بحث في النت (نموذج واحد يدعم البحث
- * مجّانًا) ووسم الجواب «من النت، غير موثَّق».
+ * النموذج (Gemini) يصوغ الجواب من هذا السياق وحده ويذكر مصادره. وما ليس في السياق يقول إنّه ليس في مصادره.
+ * (البحث في النت web_ موقوف منذ 2026-12-04: لم يعد له حصّة مجّانيّة؛ انظر WEB_ON.)
  *
  * الأذونات (appsscript.json): script.external_request و script.scriptapp و drive.file (ملفّات ينشئها السكربت نفسه فقط).
  *
@@ -18,10 +18,13 @@
  * ثمّ يُشغَّل install() مرّةً واحدة من المحرّر (ينشئ المؤقّت ويطلب الأذونات).
  */
 
-var RAW = 'https://raw.githubusercontent.com/abomhmmod/syriabot/main/';
+var RAW = 'https://raw.githubusercontent.com/abomhmmod/syriawatch/main/';
 // القويّ الموثوق أوّلًا، ثمّ السريع الواسع الحصّة. 2.5 يُترك آخرًا لأنّ حصّته تُصرف على البحث في النت، و3-flash يعلّق أحيانًا.
 var MODELS = ['gemini-3.6-flash', 'gemini-flash-lite-latest', 'gemini-2.5-flash', 'gemini-3-flash-preview'];
-var WEB_MODEL = 'gemini-2.5-flash';          // الوحيد الذي يبحث في النت على الحصّة المجّانيّة
+var WEB_MODEL = 'gemini-2.5-flash';          // كان الوحيد الذي يبحث في النت على الحصّة المجّانيّة
+// 2026-12-04: طلبٌ فيه google_search يُجاب 429 «تجاوزت حصّتك» فورًا على المفتاح المجّانيّ بكلّ النماذج، و2.5-flash نفسه صار
+// يُحوَّل إلى 3.5-flash-lite. فالبحث موقوف؛ يُعاد بجعل هذا true إن عاد مجّانًا (صاحب البوت لا يريد نماذج مدفوعة).
+var WEB_ON = false;
 var AI_DAY_MAX = 150, WEB_DAY_MAX = 15;
 var SLOW_MS = 30000;        // نموذجٌ أجاب أو أخفق بعد أكثر من هذا: مزدحم، فيستريح ربع ساعة ويذهب ما بعده إلى التالي
 var TOP_POSTS = 28, TOP_DIR = 14, TOP_SOCIAL = 14, TOP_HAY = 16, POST_CUT = 700;
@@ -45,10 +48,14 @@ var STOP = {};
  + 'يوجد هناك شو ايش وين ليش عم بدي حالي حاليا حاليًا جديد الجديد').split(' ').forEach(function (w) { STOP[norm_(w)] = 1; });
 
 /* ------------------------------------------------------------------ الدخول والتشغيل */
+var COMMANDS = [{command: 'start', description: 'البداية ولوحة الأزرار'}, {command: 'help', description: 'ماذا أسأل وكيف'},
+  {command: 'status', description: 'حال البوت: اللوحة والنشرة والمصادر'}];
+
 function install() {
   ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'poll') ScriptApp.deleteTrigger(t); });
   ScriptApp.newTrigger('poll').timeBased().everyMinutes(1).create();
-  var s = status_();
+  var c = setCommands_(PropertiesService.getScriptProperties().getProperty('TELEGRAM_TOKEN'));
+  var s = status_() + ' | الأوامر: ' + (c.ok ? 'سُجّلت' : 'لم تُسجَّل');
   Logger.log(s);
   return s;
 }
@@ -60,6 +67,12 @@ function selftest() {
   var r = tg_(P.getProperty('TELEGRAM_TOKEN'), 'sendMessage', {chat_id: P.getProperty('CHAT_ID'), parse_mode: 'HTML',
     text: '🧪 <b>تجربة:</b> ' + esc_(q) + '\n\n' + a, link_preview_options: {is_disabled: true}});
   Logger.log((r.ok ? 'أُرسل' : 'لم يُرسل: ' + r.description) + ' | النموذج: ' + P.getProperty('AI_LAST') + '\n' + a.replace(/<[^>]+>/g, ''));
+}
+
+/** قائمة الأوامر التي يعرضها تيليغرام عند كتابة «/» (تُسجَّل مرّةً من install). */
+function setCommands_(token) {
+  if (!token) return {ok: false};
+  return tg_(token, 'setMyCommands', {commands: COMMANDS});
 }
 
 function status_() {
@@ -249,9 +262,13 @@ function handle_(token, chat, m) {
   var q = m.text.trim(), html = null, extra = {};
   if (vault_(token, chat, m, q)) return;                      // القسم الخاصّ: يُجاب بالكود وحده، ولا يصل إلى أيّ نموذج
   if (radarCmd_(token, chat, m, q)) return;                   // ردٌّ على رسالة رادار المصادر: «أضف 2 و5» أو «تجاهل 3»
-  if (/^\/(start|help)\b/.test(q)) {
+  if (/^\/start\b/.test(q)) {
     html = HELP;
     extra = {reply_markup: keyboard_()};
+  } else if (/^\/help\b/.test(q)) {
+    html = HELP_PAGE;
+  } else if (/^\/status\b/.test(q)) {
+    try { html = botStatus_(); } catch (e) { html = 'تعذّر قراءة الحالة (' + esc_(String(e && e.message || e).slice(0, 120)) + ').'; }
   } else {
     try { html = quick_(q); } catch (e) { html = null; }      // زرٌّ جوابه من البيانات مباشرةً؛ وإن تعذّر فالطريق العاديّ
     if (!html) {
@@ -716,7 +733,56 @@ var HELP = '👋 <b>اسألني عن سوريا وحماة.</b>\n\nأجيب م�
   + '<b>الأزرار</b> أسفل المحادثة للأسئلة المتكرّرة: الأسعار والمواقيت والطقس والسلّة وأرقام الحيّ من البيانات مباشرةً، والأخبار ملخّصة.\n\n'
   + '🔐 <b>القسم الخاصّ</b> لمعلوماتك السرّيّة: أرسل «خاصّ» لتعرف طريقته.\n\n'
   + '🛰 <b>رادار المصادر</b>: كلّ جمعة رسالةٌ بالجهات الرسميّة الجديدة. ردّ على المرقّم منها «أضف 2 و5» أو «تجاهل 3».\n\n'
-  + '<i>أذكر مصدر كلّ جواب وتاريخه. وما لا أجده أبحث عنه في النت وأقول إنّه من النت.</i>';
+  + '<i>أذكر مصدر كلّ جواب وتاريخه. وما ليس في مصادري أقول إنّه ليس فيها.</i>\n/help طريقة الاستعمال · /status حال البوت';
+
+var HELP_PAGE = '📖 <b>طريقة الاستعمال</b>\n\n'
+  + '<b>اكتب سؤالك</b> كما تشاء: سعر، خبر جهة، رقم هاتف، موعد صلاة… أجيب من بيانات البوت ومصادره، ومع كلّ سطرٍ رابط مصدره.\n\n'
+  + '<b>الأزرار</b> أسفل المحادثة:\n'
+  + '• 💱 العملات · 🥇 الذهب · ⛽ المحروقات · 🕌 المواقيت · 🌤 الطقس · 🧺 السلّة — من اللوحة مباشرةً، بلا نموذج\n'
+  + '• ☎️ أرقام الحيّ — من دليل الحيّ الخاصّ، بلا نموذج\n'
+  + '• 📰 أخبار اليوم · 📍 أخبار حماة — موجزٌ يكتبه النموذج من منشورات المصادر\n\n'
+  + '🔐 <b>القسم الخاصّ</b> (بالكود وحده؛ لا يصل منه شيءٌ إلى أيّ نموذج):\n'
+  + '• <code>احفظ: الاسم = القيمة</code> — وتُحذف رسالتك فورًا\n'
+  + '• <code>خاصّ كلمة</code> — الجواب مغطًّى ويُحذف بعد دقيقتين؛ و<code>خاصّ</code> وحدها تعرض الأسماء\n'
+  + '• <code>احذف: الاسم</code>\n'
+  + '• وسؤالٌ عاديّ فيه «رقم» أو «حساب» أو «كلمة» يُجاب خاصُّه من هنا وعامُّه من المصادر\n\n'
+  + '🛰 <b>رادار المصادر</b>: رسالةٌ كلّ جمعة بالجهات الرسميّة الجديدة؛ ردّ على المرقّم «أضف 2 و5» أو «تجاهل 3».\n\n'
+  + '<b>الأوامر</b>: /start الأزرار · /help هذه الصفحة · /status حال البوت';
+
+var SRC_AR = {lirascope: 'ليراسكوب', sptoday: 'الليرة اليوم', cbs: 'المصرف المركزيّ', sytra: 'سيترا', weather: 'الطقس', prayer: 'المواقيت',
+  wfp: 'برنامج الأغذية العالميّ', pma: 'هيئة المعادن الثمينة'};
+
+/** /status: عمر اللوحة، وآخر نشرة، والمصادر المتعطّلة (ثلاث قراءاتٍ متتالية فأكثر)، والرادار، وحال النموذج هنا. */
+function botStatus_() {
+  var s = getJson_(RAW + 'state.json'), P = PropertiesService.getScriptProperties(), today = day_(Date.now() / 1000), L = ['🩺 <b>حال البوت</b>', ''];
+  var last = Date.parse(s.last_run || '');
+  if (last) {
+    var age = Math.round((Date.now() - last) / 60000);
+    L.push('📌 اللوحة: آخر تحديث ' + stamp_(last / 1000) + ' (' + ago_(age) + ')' + (age > 150 ? ' ⚠️ متأخّرة: راجع تبويب Actions' : ''));
+  } else L.push('📌 اللوحة: لا وقت تحديث في الحالة');
+  L.push('🌅 آخر نشرة صباح: ' + (s.bulletin ? s.bulletin + (s.bulletin === today ? ' (اليوم)' : '') : 'لم تُرسل بعد'));
+  var f = s.fail || {}, down = Object.keys(f).filter(function (k) { return f[k] >= 3; }).map(function (k) { return SRC_AR[k] || k; });
+  var nf = (s.news || {}).fail || {}, ndown = Object.keys(nf).filter(function (k) { return nf[k] >= 3; });
+  L.push('📡 مصادر اللوحة: ' + (down.length ? '⚠️ متعطّل: ' + down.join('، ') : 'كلّها تُقرأ'));
+  L.push('📰 مصادر الأخبار: ' + (ndown.length ? '⚠️ ' + ndown.length + ' متعطّلة (' + ndown.slice(0, 5).map(esc_).join('، ') + ')' : 'كلّها تُقرأ'));
+  if (s.radar) L.push('🛰 الرادار: آخر جولة ' + (s.radar.day || '—') + ' · آخر بحثٍ شهريّ ' + (s.radar.monthly_last || '—'));
+  L.push('');
+  L.push('🤖 النموذج: ' + (P.getProperty('AI_LAST') || '—') + ' · أسئلة اليوم ' + used_('AI_DAY') + '/' + AI_DAY_MAX);
+  var err = P.getProperty('AI_ERR');
+  if (err) L.push('آخر تعذّرٍ للنموذج: ' + esc_(err.slice(0, 16)));
+  L.push('🔐 الملفّات الخاصّة في Drive: ' + Object.keys(privIndex_()).length);
+  L.push('🌐 البحث في النت: ' + (WEB_ON ? 'يعمل' : 'موقوف (لا حصّة مجّانيّة له)'));
+  return L.join('\n');
+}
+
+function used_(name) {
+  var v = (PropertiesService.getScriptProperties().getProperty(name) || '').split('|');
+  return v[0] === day_(Date.now() / 1000) ? Number(v[1]) || 0 : 0;
+}
+
+function ago_(min) {
+  return min < 60 ? 'قبل ' + min + ' دقيقة' : min < 2880 ? 'قبل ' + Math.round(min / 60) + ' ساعة' : 'قبل ' + Math.round(min / 1440) + ' يومًا';
+}
 
 /* ------------------------------------------------------------------ الجواب */
 function answer_(q) {
@@ -776,6 +842,7 @@ function answer_(q) {
 }
 
 function web_(q) {
+  if (!WEB_ON) return 'ليس في مصادري جوابٌ عن هذا. جرّب كلماتٍ أخرى، أو اسم الجهة كما تكتبه هي.';
   if (!count_('WEB_DAY', WEB_DAY_MAX)) return 'ليس في مصادري جوابٌ عن هذا، وقد بلغ البحث في النت حدّه اليوميّ. جرّب غدًا أو أعد صياغة السؤال.';
   var key = PropertiesService.getScriptProperties().getProperty('GEMINI_API_KEY');
   var body = {contents: [{parts: [{text: 'سؤالٌ من مواطنٍ في مدينة حماة بسوريا، والتاريخ اليوم ' + stamp_(Date.now() / 1000).slice(0, 10)
