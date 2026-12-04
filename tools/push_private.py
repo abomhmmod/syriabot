@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """يرفع البيانات الخاصّة إلى مجلّد البوت في Google Drive (عبر مستقبِل السؤال والجواب نفسه)، ولا يمرّ شيءٌ منها بالمستودع:
   - أرشيف منشورات فيسبوك وX التي يحفظها SocialWatch في archive/  ← ملفٌّ لكلّ يوم  social-YYYY-MM-DD.jsonl
+    (مع بصمة معنًى لمنشورات آخر عشرة أيّام، حقل e، إن كان GEMINI_API_KEY في بيئة الحاسوب؛ انظر embed.py)
   - مداخل دليل الحيّ local/hay.jsonl (يبنيها tools/build_hay.py)      ← hay.jsonl
 يُرفع ما تغيّر فقط (ببصمة كلّ ملفّ)، ومرّةً في الساعة على الأكثر إلّا مع --force.
 
@@ -11,7 +12,7 @@
   python tools/push_private.py --force    الآن ولو لم تمضِ ساعة
   python tools/push_private.py --dry DIR  يكتب الملفّات في DIR بدل رفعها (للتجربة)
 """
-import hashlib, json, re, secrets, sys, time, urllib.request
+import hashlib, json, os, re, secrets, sys, time, urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -19,6 +20,8 @@ BASE = Path(__file__).resolve().parent.parent
 LOCAL, ARCHIVE = BASE / 'local', BASE / 'archive'
 TZ = timezone(timedelta(hours=3))
 KEEP_DAYS, TEXT_MAX, BATCH = 45, 1500, 3_000_000
+EMB_DAYS, EMB_MAX, EMB_DAY_CAP = 10, 600, 900   # 900: من حصّة التضمين المجّانيّة اليوميّة (1000 لمشروع مفتاح الحاسوب)
+#      # بصمات المعنى لآخر عشرة أيّام (ما يقرؤه مستقبِل الأسئلة)، و600 جديدٍ في الرفع على الأكثر (نحو ستّ دقائق)
 NET = {'facebook': 'فيسبوك', 'x': 'X', 'instagram': 'إنستغرام', 'reddit': 'ريديت'}
 
 
@@ -60,7 +63,57 @@ def compact(r):
             'u': r.get('u') or '', 'ts': int(ts)}
 
 
-def day_files(archive=ARCHIVE, now=None):
+def add_vectors(days, now=None, embed_fn=None, cache_path=None, limit=EMB_MAX):
+    """بصمة معنًى (حقل e) لكلّ منشورٍ من آخر EMB_DAYS يومًا، يحسبها embed.py بمفتاح Gemini الذي في بيئة الحاسوب. المحسوب
+    يُحفظ في local/social_emb.json فلا يُعاد، وlimit منشورًا جديدًا في الرفع على الأكثر (الأحدث أوّلًا)؛ والباقي في الرفع التالي.
+    بلا مفتاح أو عند التعذّر تُرفع المنشورات بلا بصمة، ويبقى البحث بالكلمات. يعيد سطر سجلّ أو ''."""
+    now = now or time.time()
+    cache_path = cache_path or LOCAL / 'social_emb.json'
+    cache = load(cache_path, {})
+    use = cache.pop('_usage', {})
+    sys.path.insert(0, str(BASE))
+    import embed as _e
+    pday = _e.pacific_day(now)
+    used = use.get('n', 0) if use.get('day') == pday else 0
+    limit = max(0, min(limit, EMB_DAY_CAP - used))
+    recent = [r for d in sorted(days, reverse=True) for r in sorted(days[d], key=lambda r: -r['ts']) if r['ts'] >= now - EMB_DAYS * 86400]
+    todo = [r for r in recent if r['id'] and r['id'] not in cache][:limit]
+    msg = ''
+    if todo:
+        key = os.environ.get('GEMINI_API_KEY')
+        if not key and not embed_fn:
+            return ''
+        if not embed_fn:
+            sys.path.insert(0, str(BASE))
+            import embed
+            embed_fn = lambda texts: embed.embed(texts, key)
+            doc = embed.doc_text
+        else:
+            doc = lambda n, ti, te: n + ': ' + te
+        done = 0
+        for i in range(0, len(todo), 100):
+            part = todo[i:i + 100]
+            try:
+                vs = embed_fn([doc(r['n'], '', r['t']) for r in part])
+            except Exception as ex:
+                msg = f'بصمات المعنى توقّفت: {type(ex).__name__}: {str(ex)[:120]}'
+                break
+            cache.update(zip((r['id'] for r in part), vs))
+            done += len(part)
+        keep = {r['id'] for d in days.values() for r in d}
+        cache = {k: v for k, v in cache.items() if k in keep}
+        cache['_usage'] = {'day': pday, 'n': used + done}
+        Path(cache_path).write_text(json.dumps(cache), encoding='utf-8')
+        cache.pop('_usage')
+        msg = msg or f'بصمات معنًى لـ{done} منشورًا'
+    for d in days.values():
+        for r in d:
+            if r['id'] in cache and r['ts'] >= now - EMB_DAYS * 86400:
+                r['e'] = cache[r['id']]
+    return msg
+
+
+def day_files(archive=ARCHIVE, now=None, vectors=False):
     """{اسم الملفّ: نصّه} لأيّام آخر KEEP_DAYS يومًا، بلا تكرار (المعرّف، ثمّ الصفحة مع أوّل النصّ)."""
     now = now or time.time()
     days, seen = {}, set()
@@ -77,6 +130,10 @@ def day_files(archive=ARCHIVE, now=None):
                 continue
             seen.update((c['id'], twin))
             days.setdefault(datetime.fromtimestamp(c['ts'], TZ).strftime('%Y-%m-%d'), []).append(c)
+    if vectors:
+        m = add_vectors(days, now)
+        if m:
+            note(m)
     return {f'social-{d}.jsonl': ''.join(json.dumps(r, ensure_ascii=False) + '\n' for r in sorted(rows, key=lambda r: r['ts']))
             for d, rows in days.items()}
 
@@ -102,7 +159,7 @@ def main(argv):
     if not dry and not cfg.get('key'):
         cfg['key'] = secrets.token_urlsafe(32)
         (LOCAL / 'push.json').write_text(json.dumps(cfg, ensure_ascii=False, indent=1), encoding='utf-8')
-    files = day_files()
+    files = day_files(vectors=not dry or '--vectors' in argv)
     hay = LOCAL / 'hay.jsonl'
     if hay.exists():
         files['hay.jsonl'] = hay.read_text(encoding='utf-8')

@@ -41,6 +41,11 @@ const run = code => vm.runInContext(code, ctx);
 ctx.HOST_READ = names => Object.fromEntries(names.filter(n => fs.existsSync(path.join(PRIV_DIR, n))).map(n => [n, fs.readFileSync(path.join(PRIV_DIR, n), 'utf8')]));
 run('privRead_ = function (names, idx) { return HOST_READ(names.filter(function (n) { return idx[n]; })); }');
 setPriv(PRIV_DIR);
+// بصمات الأخبار من مجلّدٍ على الحاسوب (EMB_DIR، مثل emb/ قبل رفعه) بدل المستودع
+if (process.env.EMB_DIR) {
+  ctx.HOST_EMB = days => { const o = {}; for (let i = 0; i < days; i++) { const f = path.join(process.env.EMB_DIR, new Date(Date.now() + 3 * 3600e3 - i * 864e5).toISOString().slice(0, 10) + '.jsonl'); if (fs.existsSync(f)) fs.readFileSync(f, 'utf8').split('\n').forEach(l => { if (l) { const e = JSON.parse(l); o[e.id] = e.v; } }); } return o; };
+  run('loadEmb_ = function (days) { return HOST_EMB(days); }');
+}
 
 if (process.argv[2] === '--quick') {          // يطبع جواب كلّ زرٍّ من أزرار البيانات كما سيُرسل (PRIV_DIR لأرقام الحيّ)
   for (const label of run('KEYS').flat()) {
@@ -59,12 +64,22 @@ if (process.argv[2] === '--plan') {           // كيف يقسّم النموذ�
 }
 if (process.argv[2] === '--live') {
   let qs = process.argv.slice(3);
+  if (process.env.DEBUG) {                     // يطبع لكلّ استدعاء: عدد المنشورات وما طلبه النموذج وأسطره
+    ctx.DBG = (p, o) => { const sec = p.slice(p.indexOf('=== المنشورات')); const hits = (sec.match(/العصائب|تل ?حدي/g) || []).length;
+      console.log('  · prompt ' + p.length + ' chars, posts ' + (sec.match(/\n\[\d+\] /g) || []).length + ', mentions of details: ' + hits + ' → ' + JSON.stringify(o && {found: o.found, more: o.more, query: o.query, lines: (o.lines || []).map(l => l.ref + ': ' + l.text.slice(0, 70))})); };
+    run('var _gd = gemini_; gemini_ = function (p, s) { var o = _gd(p, s); DBG(p, o); return o; }');
+  }
   if (qs[0] === '--models') { ctx.MODELS = qs[1].split(','); run('MODELS = this.MODELS'); qs = qs.slice(2); }
   for (const q of qs) {
     ctx.Q = q;
     const t = Date.now();
-    const a = run('answer_(Q)');
-    console.log('\n❓ ' + q + '\n' + a + '\n   [' + ((Date.now() - t) / 1000).toFixed(0) + ' ث · ' + (store.AI_LAST || '—') + ']');
+    run('ANS_QUERY = ""');
+    ctx.OPTS = {prev: run('lastTurn_()')};
+    if (!run('isFollow_(Q, OPTS.prev)')) ctx.OPTS = {};          // كما في handle_: تتمّةٌ لما قبلها في نصف ساعة
+    const a = run('answer_(Q, OPTS)');
+    ctx.A = a;
+    run('saveTurn_(ANS_QUERY || Q, A)');
+    console.log('\n❓ ' + q + (ctx.OPTS.prev ? ' (تتمّة)' : '') + '\n' + a + '\n   [' + ((Date.now() - t) / 1000).toFixed(0) + ' ث · ' + (store.AI_LAST || '—') + ']');
   }
   process.exit(0);
 }
@@ -73,6 +88,7 @@ let fails = 0;
 const check = (name, ok, extra) => { console.log((ok ? 'ok   ' : 'FAIL ') + name + (ok ? '' : ' ' + (extra || ''))); if (!ok) fails++; };
 check('norm: letters unified, marks dropped', run('norm_("وِزَارَةُ الصِّحَّة — إدارةٌ")') === 'وزاره الصحه اداره');
 check('tokens: stop words and prefixes removed', JSON.stringify(run('tokens_("ما آخر أخبار وزارة الصحة اليوم؟")')) === JSON.stringify(['وزاره', 'صحه']), JSON.stringify(run('tokens_("ما آخر أخبار وزارة الصحة اليوم؟")')));
+check('line: leading bullet and reference numbers dropped, phone tokens kept', run('line_("• العميد السعود [4] من حماة [1, 9] ورقمه [هاتف-2].")') === 'العميد السعود من حماة ورقمه [هاتف-2].', run('line_("• العميد السعود [4] من حماة [1, 9] ورقمه [هاتف-2].")'));
 check('num: thousands and decimals', run('num_(15700)') === '15,700' && run('num_(151.5)') === '151.50' && run('num_(2500.4, 0)') === '2,500');
 check('esc and tidy', run('esc_("a<b>&")') === 'a&lt;b&gt;&amp;' && run('tidy_("**عنوان**\\n\\n\\n\\nسطر")') === 'عنوان\n\nسطر');
 ctx.P = [
@@ -116,6 +132,7 @@ ctx.FAKE = p => {
   return {found: true, lines: [{text: 'مركز غاز الزيتونة في شارع الورد، رقمه [هاتف-1] (من مجموعات الحيّ)', ref: Number(n)},
     {text: 'معلّم الصحّيّة: هاتف-٢ وواتساب [ هاتف-3 ]', ref: Number(n)}, {text: 'بحسب صفحة أخبار حيّ الزيتونة: انقطاع المياه حتّى المساء', ref: Number(m)}]};
 };
+run('qvec_ = function () { return null; }');        // الفحوص بلا نموذج: بلا بصمة سؤال، فالبحث بالكلمات وحده
 ctx.realGemini = run('gemini_');
 run('gemini_ = function (p, s) { return FAKE(p); }');
 ctx.Q = 'ما رقم مركز الغاز ومعلّم الصحّيّة؟ وهل انقطعت المياه في حيّ الزيتونة؟';
@@ -129,6 +146,84 @@ setPriv('');
 run('answer_(Q)');
 check('private: without private files the answer still works from public data', !/مركز غاز الزيتونة/.test(seen) && seen.includes('=== البيانات ==='));
 run('gemini_ = realGemini');
+// ---------- البحث بالمعنى، وتذكّر المحادثة، والجولة الثانية، والنت (2026-12-04)
+const b64 = v => Buffer.from(v.map(x => x & 255)).toString('base64');
+const unit = v => { const n = Math.hypot(...v); return v.map(x => x / n); };
+ctx.SP = [
+  {id: 'a', name: 'سانا', title: '', text: 'استشهاد عدد من ضباط الجيش في السعودية', ts: 100, tier: 2, ev: b64([127, 0, 0, 0])},
+  {id: 'b', name: 'نبض حماة', title: '', text: 'ارتقاء العميد محمد السعود القيادي السابق في العصائب الحمراء', ts: 200, tier: 3, ev: b64([110, 60, 0, 0])},
+  {id: 'c', name: 'الليرة اليوم', title: '', text: 'سعر الدولار في السوق', ts: 300, tier: 3, ev: b64([0, 0, 127, 0])},
+  {id: 'd', name: 'صفحة بلا بصمة', title: '', text: 'منشور قديم', ts: 50, tier: 3}];
+ctx.QV = unit([1, 0.3, 0, 0]);
+const sm = run('sem_(QV, SP, 5)').map(p => p.id).join();
+check('meaning: nearest by meaning first, unrelated and unembedded posts left out', sm === 'b,a' || sm === 'a,b', sm);
+check('meaning: no question vector (embedding failed) gives nothing, keyword search stays', run('sem_(null, SP, 5)').length === 0);
+const pk = run('pick_("سعر الدولار", QV, SP, 3, 3)').map(p => p.id);
+check('meaning + words: union without duplicates, newest first', pk.join() === 'c,b,a', pk.join());
+ctx.PH = [{id: 'p1', name: 'محمد 🇸🇾', text: 'رحم الله الشهداء', ts: 1}, {id: 'p2', name: 'نبض حماة', text: 'ارتقاء اللواء محمد السعود القيادي السابق في العصائب الحمراء', ts: 2},
+  {id: 'p3', name: 'ص', text: 'محمد السعودي يكتب', ts: 3}];
+check('phrase: a full name is found in the text, not in a page called «محمد», titles ignored, whole words only', run('phrase_("العميد محمد السعود", PH, 5)').map(p => p.id).join() === 'p2');
+// تذكّر المحادثة
+ctx.PREV = {at: Date.now(), q: 'من الشهداء الذين ارتقوا في السعودية؟', a: 'العميد محمد السعود'};
+check('follow-up: «طيب ابحث في النت أو فيسبوك» and «وما مدنهم؟» follow the last question', run('isFollow_("طيب ابحث في النت أو فيسبوك", PREV)') && run('isFollow_("وما مدنهم؟", PREV)') && run('isFollow_("ابحث أكثر", PREV)'));
+check('follow-up: a new full question does not, nor anything without a last question', !run('isFollow_("كم سعر الذهب اليوم في حماة؟", PREV)') && !run('isFollow_("وما مدنهم؟", null)'));
+run('saveTurn_("سؤال", "• <b>العميد</b> محمد السعود <a href=\\"https://x\\">↗ سانا</a>\\n\\n• سطر")');
+check('follow-up: the last turn is kept as plain text without links', run('lastTurn_()').a === '• العميد محمد السعود • سطر' && run('lastTurn_()').q === 'سؤال', JSON.stringify(run('lastTurn_()')));
+store.LAST = JSON.stringify({at: Date.now() - 31 * 60000, q: 'x', a: 'y'});
+check('follow-up: after half an hour it is forgotten', run('lastTurn_()') === null);
+// الجولة الثانية: النموذج يطلب البحث باسمٍ لم يرد في السؤال، فيصل المنشور الذي فيه التفاصيل
+ctx.SRC = {news: [ctx.SP[0], ctx.SP[2]], social: [ctx.SP[1]], hay: [], dir: []};
+run('var _ls = loadSources_, _qv = qvec_; loadSources_ = function () { return SRC; }; qvec_ = function () { return null; }');
+const prompts = [];
+ctx.FAKE2 = (p, s) => {
+  prompts.push(p);
+  if (prompts.length === 1) return {found: true, lines: [{text: 'من الشهداء العميد محمد السعود', ref: 1}], more: ['محمد السعود'], query: 'أسماء الضباط السوريين الذين استشهدوا في السعودية'};
+  const n = (p.match(/\[(\d+)\] نبض حماة/) || [])[1];
+  return {found: true, lines: [{text: 'العميد محمد السعود قياديٌّ سابق في العصائب الحمراء (غير مؤكَّد رسميًّا)', ref: Number(n)}], query: 'q'};
+};
+run('gemini_ = function (p, s) { return FAKE2(p, s); }');
+ctx.Q = 'من الشهداء الذين ارتقوا في السعودية؟ وماذا كانوا يعملون في الثورة؟';
+let a2 = run('answer_(Q)');
+check('round two: the name the model asked for finds the post with the details', prompts.length === 2 && !/العصائب/.test(prompts[0]) && /العصائب الحمراء/.test(prompts[1]) && /جولة بحثٍ ثانية/.test(prompts[1]), prompts.length + ' ' + (prompts[1] || '').slice(-400));
+check('round two: the first answer is shown to the model, the answer links its page', /جوابك في الجولة الأولى/.test(prompts[1]) && a2.includes('العصائب الحمراء') && a2.includes('↗ نبض حماة'), a2);
+ctx.FAKE2 = (p, s) => ({found: true, lines: [{text: 'العميد محمد السعود', ref: 1}, {text: 'لم تذكر المصادر مدنهم', ref: 1}]});
+const a3 = run('answer_("من هم؟")');
+check('answer: a «not in the sources» line carries no link', /لم تذكر المصادر مدنهم$/.test(a3) && (a3.match(/<a |<i>↗/g) || []).length === 1, a3);
+check('round two: only the first call may ask for more (schema)', /more:/.test(prompts[0]) && !/more:/.test(prompts[1]));
+prompts.length = 0;
+ctx.FAKE2 = (p, s) => { prompts.push(p); return {found: true, lines: [{text: 'سطر', ref: 1}], more: []}; };
+run('answer_("كم سعر الدولار؟")');
+check('round two: a complete answer costs one call only', prompts.length === 1, prompts.length);
+prompts.length = 0;
+ctx.OPT = {prev: {q: 'من الشهداء الذين ارتقوا في السعودية؟', a: 'العميد محمد السعود'}};
+run('answer_("طيب ابحث في فيسبوك", OPT)');
+check('follow-up: the last question and answer go to the model, and «ابحث» asks for the wider round', /المحادثة السابقة/.test(prompts[0]) && prompts[0].includes('العميد محمد السعود') && prompts.length === 2, prompts.length);
+check('follow-up: «ابحث في فيسبوك» searches the followed pages only', !/\] سانا ·/.test(prompts[0]) && /\] نبض حماة/.test(prompts[0]), prompts[0].slice(prompts[0].indexOf('=== المنشورات'), prompts[0].indexOf('=== المنشورات') + 300));
+// المقال الكامل الذي يربط إليه منشور
+const realFetchAll = ctx.UrlFetchApp.fetchAll;
+ctx.UrlFetchApp.fetchAll = reqs => reqs.map(q => ({getResponseCode: () => 200, getContentText: () => '<html><nav><p>قائمة</p></nav><article><h1>عنوان</h1><p>' + 'استشهد العميد محمد السعود ابن مدينة حماة، وكان قائدًا في الثورة. '.repeat(5) + '</p><p>نصٌّ ثانٍ طويلٌ بما يكفي ليُحسب فقرةً من المقال.</p></article></html>'}));
+ctx.AP = [{name: 'صحيفة الفداء', text: 'خبر قصير', url: 'https://t.me/fedaa/1', links: ['https://t.me/x', 'https://fedaa.alwehda.gov.sy/?p=132653'], ts: 5, tier: 1}];
+const arts = run('articles_(AP)');
+check('articles: the linked article (not Telegram) is read, paragraphs only, labelled', arts.length === 1 && arts[0].url === 'https://fedaa.alwehda.gov.sy/?p=132653' && /ابن مدينة حماة/.test(arts[0].text) && !/قائمة/.test(arts[0].text) && /نصّ المقال · fedaa/.test(arts[0].name), JSON.stringify(arts).slice(0, 300));
+ctx.UrlFetchApp.fetchAll = realFetchAll;
+// النت: بلا مفتاح يقال ذلك بلا طلب؛ وبمفتاح Tavily يجيب من نتائجه مع روابطها
+delete store.TAVILY_KEY; delete store.WEB_DAY;
+check('web: without a Tavily key it says so and calls nothing', /ليس في مصادري/.test(run('web_("q", "q", true)')) && /لا مفتاح بحثٍ/.test(run('web_("q", "q", false)')) && !store.WEB_DAY);
+store.TAVILY_KEY = 'tvly-test';
+const realFetch1 = ctx.UrlFetchApp.fetch, sentTav = [];
+let tavCode = 200;
+ctx.UrlFetchApp.fetch = (url, o) => {
+  if (/tavily/.test(url)) { sentTav.push([url, o]); return {getResponseCode: () => tavCode, getContentText: () => tavCode === 200 ? JSON.stringify({results: [{title: 'خبر', url: 'https://www.enabbaladi.net/1', content: 'العميد محمد السعود من مدينة حماة', score: 0.9}]}) : '{"detail":{"error":"limit"}}'}; }
+  return realFetch1(url, o);
+};
+ctx.FAKE2 = (p, s) => ({found: true, lines: [{text: 'العميد محمد السعود من مدينة حماة', ref: 1}]});
+const w1 = run('web_("أسماء الضباط", "ابحث في النت", true)');
+check('web: Tavily is asked with the key as a bearer header, basic depth', sentTav.length === 1 && sentTav[0][1].headers.Authorization === 'Bearer tvly-test' && JSON.parse(sentTav[0][1].payload).search_depth === 'basic' && JSON.parse(sentTav[0][1].payload).query === 'أسماء الضباط');
+check('web: the answer is labelled unverified and links its site', /ليس في مصادري/.test(w1) && w1.includes('من النت، غير موثَّق') && w1.includes('<a href="https://www.enabbaladi.net/1">↗ enabbaladi.net</a>'), w1);
+tavCode = 432;
+check('web: the monthly limit is told plainly', /حدّه الشهريّ/.test(run('web_("q", "q", true)')));
+ctx.UrlFetchApp.fetch = realFetch1; delete store.TAVILY_KEY; delete store.WEB_DAY;
+run('loadSources_ = _ls; qvec_ = _qv; gemini_ = realGemini');
 // الاستقبال: المفتاح يُسجَّل عند أوّل رفع ثمّ لا يُقبل غيره، والأسماء الغريبة تُهمل
 const puts = [];
 ctx.HOST_PUT = (name, text) => { puts.push(name); return 'id-' + name; };
@@ -171,10 +266,9 @@ check('commands: /help is a short page with the buttons, the vault phrases and t
 calls.length = 0;
 run('handle_("t", "1", M("/status"))');
 const stTxt = calls.filter(c => c[0] === 'sendMessage').map(c => c[1].text).join('');
-check('commands: /status reads the board age, the last bulletin and the sources from state.json, no model', /اللوحة: آخر تحديث \d{4}-\d\d-\d\d/.test(stTxt) && /آخر نشرة صباح: \d{4}/.test(stTxt) && stTxt.includes('مصادر اللوحة') && stTxt.includes('موقوف') && asked2.length === 1, stTxt);
+check('commands: /status reads the board age, the last bulletin and the sources from state.json, no model', /اللوحة: آخر تحديث \d{4}-\d\d-\d\d/.test(stTxt) && /آخر نشرة صباح: \d{4}/.test(stTxt) && stTxt.includes('مصادر اللوحة') && stTxt.includes('لا مفتاح بحثٍ بعد') && asked2.length === 1, stTxt);
 check('commands: the list for setMyCommands has start, help and status in Arabic', run('COMMANDS.map(function (c) { return c.command; }).join()') === 'start,help,status' && run('COMMANDS').every(c => /[ء-ي]/.test(c.description)));
 calls.length = 0;
-check('web: the net search is switched off and says so without calling Google', run('WEB_ON') === false && /ليس في مصادري/.test(run('web_("x")')) && !store.WEB_DAY);
 calls.length = 0; asked2.length = 0;
 run('handle_("t", "1", M("📍 أخبار حماة"))');
 check('buttons: a news button asks its ready question the normal way', asked2.length === 1 && /أخبار محافظة حماة/.test(asked2[0]) && calls.map(c => c[0]).join() === 'sendChatAction,sendMessage', asked2.join());

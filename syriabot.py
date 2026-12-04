@@ -868,6 +868,13 @@ def run(dry=None, bulletin_now=False, basket_now=False):
         state['bulletin'] = today                       # يوم البدء: اللوحة تكفي، والنشرة من الغد
     if not first:
         run_radar_weekly(state, cfg, root, tg, t)
+    # بصمات المعنى لأخبار الأيّام الأخيرة (embed.py): آخر الخطوات لأنّها قد تنتظر حدّ الدقيقة. تعطّلها لا يمسّ شيئًا.
+    if os.environ.get('GEMINI_API_KEY') and not dry:
+        try:
+            import embed
+            print('emb:', embed.fill_news(root, os.environ['GEMINI_API_KEY'], t.timestamp()))
+        except Exception as ex:
+            print(f'emb failed: {type(ex).__name__}: {ex}', file=sys.stderr)
     days = state.setdefault('days', {})
     days[today] = snapshot(facts)
     for d in sorted(days)[:-45]:
