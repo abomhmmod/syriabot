@@ -1,7 +1,7 @@
 {
  "cache": {
   "lirascope": {
-   "at": "2026-12-04T06:24+03:00",
+   "at": "2026-12-04T07:24+03:00",
    "data": {
     "market": {
      "AED": {
@@ -160,11 +160,11 @@
      "22K": 109.0,
      "24K": 122.5
     },
-    "usdt_usd": 0.99811682
+    "usdt_usd": 0.99823924
    }
   },
   "sptoday": {
-   "at": "2026-12-04T06:24+03:00",
+   "at": "2026-12-04T07:24+03:00",
    "data": {
     "market": {
      "USD": {
@@ -197,7 +197,7 @@
    }
   },
   "cbs": {
-   "at": "2026-12-04T06:24+03:00",
+   "at": "2026-12-04T07:24+03:00",
    "data": {
     "date": "2026-12-03",
     "rates": {
@@ -213,7 +213,7 @@
    }
   },
   "sytra": {
-   "at": "2026-12-04T06:24+03:00",
+   "at": "2026-12-04T07:24+03:00",
    "data": {
     "unit": "الليرة السورية الجديدة",
     "fuel": {
@@ -254,11 +254,11 @@
      "date": "2026-12-03",
      "page": "https://jihat.org/prices/usd"
     },
-    "generated_at": "2026-12-04T03:24:08+00:00"
+    "generated_at": "2026-12-04T04:24:53+00:00"
    }
   },
   "prayer": {
-   "at": "2026-12-04T06:24+03:00",
+   "at": "2026-12-04T07:24+03:00",
    "data": {
     "date": "2026-12-04",
     "method": "Ministry of Awqaf, Islamic Affairs and Holy Places, Jordan",
@@ -278,9 +278,9 @@
    }
   },
   "weather": {
-   "at": "2026-12-04T06:24+03:00",
+   "at": "2026-12-04T07:24+03:00",
    "data": {
-    "now": 11.2,
+    "now": 11.3,
     "days": [
      {
       "date": "2026-12-04",
@@ -302,7 +302,7 @@
    }
   },
   "pma": {
-   "at": "2026-12-04T06:24+03:00",
+   "at": "2026-12-04T07:24+03:00",
    "data": {
     "at": "2026-12-03 12:51:10",
     "g24": {
@@ -375,7 +375,7 @@
       "sell_old": 45.0
      }
     },
-    "ounce": 3693.280029
+    "ounce": 3687.73999
    }
   }
  },
@@ -880,12 +880,12 @@
     ]
    }
   },
-  "checked": "2026-12-03"
+  "checked": "2026-12-04"
  },
  "board": {
   "id": 2
  },
- "bulletin": "2026-12-03",
+ "bulletin": "2026-12-04",
  "days": {
   "2026-11-23": {
    "usd_sell": 152.0,
@@ -1029,7 +1029,7 @@
   }
  },
  "started": true,
- "last_run": "2026-12-04T06:24:04+03:00",
+ "last_run": "2026-12-04T07:24:48+03:00",
  "news": {
   "tg": {
    "bunatmoad": 526,
@@ -2705,7 +2705,7 @@
   "silver_buy": 235.0,
   "platinum_sell": 7050.0,
   "platinum_buy": 6550.0,
-  "ounce_usd": 3693.280029
+  "ounce_usd": 3687.73999
  },
  "extract": {
   "queue": [],
@@ -2758,7 +2758,7 @@
    "url": "https://t.me/alekhbariahsy/242033"
   }
  },
- "directory_day": "2026-12-03",
+ "directory_day": "2026-12-04",
  "radar": {
   "pending": {
    "1": {
@@ -2771,7 +2771,7 @@
     "via": "وجدها البحث الشهريّ في تيليغرام وتصف نفسها بالرسميّة",
     "via_url": "https://t.me/alnaql_hama",
     "desc": "القناة الرسمية للمديرية العامة للنقل في حماة",
-    "shown": 0
+    "shown": 1
    },
    "2": {
     "key": "site:alsouriya.tv",
@@ -2783,7 +2783,7 @@
     "via": "ذكره خبرٌ من قناة السورية",
     "via_url": "https://t.me/alsouriyatv/12918",
     "desc": "",
-    "shown": 0
+    "shown": 1
    },
    "3": {
     "key": "site:syriannationalday.sy",
@@ -2795,7 +2795,7 @@
     "via": "ذكره خبرٌ من صحيفة الفداء (حماة)",
     "via_url": "https://t.me/fedaa7/100142",
     "desc": "",
-    "shown": 0
+    "shown": 1
    },
    "4": {
     "key": "site:syriacelebrate.com",
@@ -2807,7 +2807,7 @@
     "via": "ذكره خبرٌ من غرفة صناعة حماة",
     "via_url": "https://t.me/HamaChamberOfIndustry/2139",
     "desc": "",
-    "shown": 0
+    "shown": 1
    },
    "5": {
     "key": "tg:syriannationalday",
@@ -2819,7 +2819,7 @@
     "via": "ذكرته صحيفة الفداء (حماة)",
     "via_url": "https://t.me/fedaa7/100162",
     "desc": "الحساب الرسمي لليوم الوطني السوري | عيد التحرير ٨ كانون الأول نحفظ ذاكرة الثورة، نحتفي بالنصر، ونبني معاً وطناً لجميع السوريين. syriannationalday.sy",
-    "shown": 0
+    "shown": 1
    },
    "6": {
     "key": "site:fscc-liberation-day.vercel.app",
@@ -2831,7 +2831,7 @@
     "via": "ذكره خبرٌ من محافظة درعا",
     "via_url": "https://t.me/daraagov1/10817",
     "desc": "",
-    "shown": 0
+    "shown": 1
    },
    "7": {
     "key": "site:darb-altahrir.org",
@@ -2843,7 +2843,19 @@
     "via": "ذكره خبرٌ من محافظة حمص",
     "via_url": "https://t.me/homsgov1/8962",
     "desc": "",
-    "shown": 0
+    "shown": 1
+   },
+   "8": {
+    "key": "site:move-syria.org",
+    "kind": "site",
+    "value": "move-syria.org",
+    "name": "MOVE | منتدى ريادة الأعمال في رقميات النقل",
+    "field": "اتّصالات ودليل",
+    "link": "https://move-syria.org/",
+    "via": "ذكره خبرٌ من وزارة النقل",
+    "via_url": "https://t.me/syrsmot/11880",
+    "desc": "",
+    "shown": 1
    }
   },
   "later": {
@@ -2886,23 +2898,11 @@
    "tishreen.edu.sy": "2026-11-30",
    "mediagate.sy": "2026-12-03",
    "ksu-hub.zoom.us": "2026-12-03",
-   "mohe.gov.sy-ar-media-center-details-825‏": "2026-12-03"
+   "mohe.gov.sy-ar-media-center-details-825‏": "2026-12-03",
+   "ee.kobo.spc.sy": "2026-12-04"
   },
-  "bodies": [
-   {
-    "name": "المحكمة الدستورية العليا وتمت إحالته ‏إلى لجنة الشؤون الدستورية والتشريعية",
-    "url": "https://sana.sy/peoples-assembly/2649869/",
-    "src": "سانا",
-    "day": "2026-12-01"
-   },
-   {
-    "name": "مؤسسة ذات ‏طابع اقتصادي في الجمهورية العربية السورية تسمى “الصندوق ‏السيادي",
-    "url": "https://sana.sy/presidency/2650330/",
-    "src": "سانا",
-    "day": "2026-12-02"
-   }
-  ],
-  "news_ts": 1796270228,
+  "bodies": [],
+  "news_ts": 1796345352,
   "dir_ids": [
    "app:agents",
    "app:anjez",
@@ -2930,6 +2930,7 @@
    "entity:abdel-moneim-annan",
    "entity:abdelkader-kacimi-el-hassani",
    "entity:abdo-mohammad-basheer-mehalli",
+   "entity:abdul-basit-abdul-latif",
    "entity:abdul-hamid-al-khaled",
    "entity:abdul-karim-idris",
    "entity:abdul-karim-qalb-allouz",
@@ -2959,11 +2960,14 @@
    "entity:agrobank",
    "entity:ahed-khuzam",
    "entity:ahmad-abdul-razzaq-al-damen",
+   "entity:ahmad-al-hassan",
    "entity:ahmad-al-kate",
    "entity:ahmad-al-sharaa",
+   "entity:ahmad-aqziz",
    "entity:ahmad-nameer-al-sawaf",
    "entity:ahmad-rawad-ramadan",
    "entity:ahmad-sheikh-rajab",
+   "entity:ahmad-zidan",
    "entity:ahmed-dalati",
    "entity:ahmed-firas-alloush",
    "entity:aisha-aldebs",
@@ -2980,15 +2984,19 @@
    "entity:al-shahba-private-university",
    "entity:al-sham-private-university",
    "entity:al-thawra-newspaper",
+   "entity:al-wahda-press",
    "entity:al-watan-newspaper",
    "entity:al-zahraa-university",
+   "entity:alaa-barsilo",
    "entity:alaeddin-jabal",
    "entity:aleppo-airport",
    "entity:aleppo-university",
    "entity:aleppowater",
    "entity:alexander-geerts",
+   "entity:ali-al-naasan",
    "entity:ali-alrefaee",
    "entity:ali-jamal-el-din-mustafa",
+   "entity:ali-kadda",
    "entity:alikhbariah-syria",
    "entity:alsouriya-tv",
    "entity:amanus-private-university",
@@ -3001,10 +3009,12 @@
    "entity:anas-al-dali",
    "entity:anas-al-mousa",
    "entity:anas-khattab",
+   "entity:anas-mansour-al-sulaiman",
    "entity:anas-radwan-salem",
    "entity:anjez-app",
    "entity:antioch-syrian-university",
    "entity:antonio-gonz-lez-zavala-pe-a",
+   "entity:anwar-akkad",
    "entity:apostolic-nunciature-in-damascus",
    "entity:arab-international-university",
    "entity:aram-university",
@@ -3016,6 +3026,8 @@
    "entity:baraa-shukri",
    "entity:basel-abdul-hanan",
    "entity:basel-al-suweydan",
+   "entity:basel-dery",
+   "entity:basem-al-mansour",
    "entity:bashakshehir-university",
    "entity:bashar-shamarah",
    "entity:bassam-alkhatib",
@@ -3042,6 +3054,8 @@
    "entity:consulate-general-of-syria-in-istanbul",
    "entity:cordoba-private-university",
    "entity:cotton-office",
+   "entity:council-of-state",
+   "entity:court-of-cassation",
    "entity:damascus-airport",
    "entity:damascus-chamber-of-commerce",
    "entity:damascus-chamber-of-industry",
@@ -3185,6 +3199,7 @@
    "entity:faisal-bin-omar-bin-said-al-marhoon",
    "entity:federation-of-syrian-chambers-of-commerce",
    "entity:ferdinand-p-flores",
+   "entity:firas-al-azm",
    "entity:firas-al-masri",
    "entity:fly-cham",
    "entity:frey-jackson",
@@ -3203,6 +3218,7 @@
    "entity:ghaith-warqouzaq",
    "entity:ghassan-obeid",
    "entity:ghazi-bin-rafea-al-anazi",
+   "entity:ghiath-al-farrah",
    "entity:ghiath-fawzi-diab",
    "entity:ghiyath",
    "entity:governor-abdul-rahman-al-sahyan",
@@ -3238,6 +3254,7 @@
    "entity:hama-university",
    "entity:hamad-rashid-bin-alwan-al-habsi",
    "entity:hamzah-almustafa",
+   "entity:hani-baghdadi",
    "entity:hasan-abdulghani",
    "entity:hasan-daghim",
    "entity:hasan-khaddour",
@@ -3251,7 +3268,10 @@
    "entity:homs-culture-directorate",
    "entity:homs-university",
    "entity:houda-atassi",
+   "entity:hudhaifa-al-sawa",
    "entity:hussam-ahmad-al-hallaq",
+   "entity:hussein-al-khatib",
+   "entity:hussein-al-masri",
    "entity:hussein-sabbagh",
    "entity:ibn-rushd-psychiatric-hospital",
    "entity:ibrahim-abdul-malek-olabi",
@@ -3260,7 +3280,9 @@
    "entity:igcc",
    "entity:ihsan-rumman",
    "entity:indb",
+   "entity:insurance-supervision-commission",
    "entity:islamic",
+   "entity:issam-khaled-al-khalif",
    "entity:ittihad-private-university",
    "entity:iusr",
    "entity:iust",
@@ -3270,6 +3292,7 @@
    "entity:jamal-al-abbas",
    "entity:jamal-najib",
    "entity:jameati-app",
+   "entity:jamil-srour",
    "entity:jessica-sv-rdstr-m",
    "entity:jihad-hijazi",
    "entity:jihad-makdisi",
@@ -3295,9 +3318,11 @@
    "entity:lukman-hakim-siregar",
    "entity:luna-ahmad-loay-rajab",
    "entity:maaref-university",
+   "entity:maher-khalil-al-hasan",
    "entity:maher-khalil-al-hassan",
    "entity:mahloula-damascus-app",
    "entity:mahmoud-ali-al-abd-al-razzaq",
+   "entity:mahroukat",
    "entity:manara",
    "entity:manbij-district-administration",
    "entity:marie-private-university",
@@ -3340,9 +3365,11 @@
    "entity:mofa-sy-app",
    "entity:mohamad-abdulhai",
    "entity:mohamad-alahmad",
+   "entity:mohamad-katoub",
    "entity:mohamed-el-feki",
    "entity:mohammad-abdul-rahman-tarkou",
    "entity:mohammad-ahmad-abdul-salam",
+   "entity:mohammad-al-miqdad",
    "entity:mohammad-alfar",
    "entity:mohammad-baraa-shukri",
    "entity:mohammad-dabbas-al-humaid",
@@ -3353,9 +3380,11 @@
    "entity:mohammad-omar-qadid",
    "entity:mohammad-osama-raadoun",
    "entity:mohammad-rahhal",
+   "entity:mohammad-rida-jalkhi",
    "entity:mohammad-sameh-hamedh",
    "entity:mohammad-skaf",
    "entity:mohammad-suwayed",
+   "entity:mohammad-tarshan",
    "entity:mohammad-wael-al-khaled",
    "entity:mohammad-wael-mahmoud-al-khaled",
    "entity:mohammad-yacoub-al-omar",
@@ -3376,6 +3405,7 @@
    "entity:mohsen-mahbash",
    "entity:molham-alkhan",
    "entity:mounir-mohammad-shukri-al-habib-al-aroudh",
+   "entity:mounir-mustafa",
    "entity:mtn-cash-mobile",
    "entity:mtn-syria",
    "entity:muamalati-app",
@@ -3393,22 +3423,27 @@
    "entity:mustafa-khalil-abdi",
    "entity:mustafa-mohammad-al-qasim",
    "entity:mustafa-saem-al-dahr",
+   "entity:mustafa-zakia",
    "entity:nahla-osman",
    "entity:naits",
    "entity:nans",
+   "entity:nasser-al-abdullah",
    "entity:national-center-meteorology-climate",
    "entity:national-private",
    "entity:national-quality",
    "entity:national-university-for-defense-sciences",
+   "entity:nazir-al-qadri",
    "entity:nccd",
    "entity:nerc",
    "entity:ngo",
+   "entity:nibras-khayata",
    "entity:nora-arisian",
    "entity:north-private",
    "entity:nour-al-sham",
    "entity:nour-albaba",
    "entity:nuh-y-lmaz",
    "entity:obada-al-tamer",
+   "entity:obada-diab",
    "entity:obaida-arnaout",
    "entity:omar-hisham-al-husari",
    "entity:omar-hussein-hamada",
@@ -3434,6 +3469,7 @@
    "entity:radu-nicolae-g-mbu-an",
    "entity:radwan-loutfi",
    "entity:raed-al-saleh",
+   "entity:raghdaa-zidan",
    "entity:rajab-ahmad-al-jadou",
    "entity:ramez-alraee",
    "entity:rasha-sirop",
@@ -3449,6 +3485,7 @@
    "entity:saidu-mohammed-dodo",
    "entity:salloum-al-moussa",
    "entity:sally-shoubat",
+   "entity:sameh-orabi",
    "entity:samer-birakdar",
    "entity:sami-salameh",
    "entity:samir-al-rifai",
@@ -3477,6 +3514,7 @@
    "entity:stefano-ravagnan",
    "entity:sufyan-suleiman-al-qudah",
    "entity:suleiman-mousalli",
+   "entity:supreme-constitutional-court",
    "entity:sust",
    "entity:swo",
    "entity:syrfund",
@@ -3484,6 +3522,8 @@
    "entity:syria-evisa-guide",
    "entity:syrian-airlines",
    "entity:syrian-airlines-app",
+   "entity:syrian-arab-army",
+   "entity:syrian-aviation-holding",
    "entity:syrian-civil-defense",
    "entity:syrian-egovernment-portal",
    "entity:syrian-energy-gate-app",
@@ -3493,6 +3533,7 @@
    "entity:syrian-mission-un",
    "entity:syrian-mission-un-geneva",
    "entity:syrian-passport-guide",
+   "entity:syrian-petroleum-company",
    "entity:syrian-post",
    "entity:syrian-private-university",
    "entity:syrian-railways",
@@ -3504,6 +3545,7 @@
    "entity:syriatel",
    "entity:syriatel-cash",
    "entity:taawon",
+   "entity:talal-al-hilali",
    "entity:talal-kanaan",
    "entity:taleb-mokhtar-sheikh-mohamed-al-mujtaba",
    "entity:tamam-al-dabl",
@@ -3515,6 +3557,7 @@
    "entity:telecom-regulatory-authority-sytpra",
    "entity:theaters",
    "entity:transitional-justice",
+   "entity:transitional-justice-commission",
    "entity:university-admission-mofadala-guide",
    "entity:university-of-kalamoon",
    "entity:v-t-zslav-pivo-ka",
@@ -3535,6 +3578,7 @@
    "entity:zakaria-lababidi",
    "entity:zaytouna-international-university",
    "entity:zerocamps",
+   "entity:ziad-al-mahamid",
    "entity:ziad-hassan-abboud",
    "site:aabdallh-almos-957ea816",
    "site:aabdallh-markytngh-8b2e7f32",
@@ -3793,32 +3837,7 @@
    "site:zman-alosl-6de70265",
    "site:zyton-adab3a74"
   ],
-  "added": [
-   {
-    "name": "وزارة التعليم العالي والبحث العلمي",
-    "field": "تعليم وجامعات",
-    "link": "https://t.me/mohesr_official_channel",
-    "via": "موثّقة من تيليغرام",
-    "day": "2026-11-28",
-    "what": "قناة تيليغرام"
-   },
-   {
-    "name": "المنصة التربوية السورية",
-    "field": "تعليم وجامعات",
-    "link": "https://sep.edu.sy/",
-    "via": "سجلّ شهادات الأمان",
-    "day": "2026-11-30",
-    "what": "موقع"
-   },
-   {
-    "name": "مسير درب التحرير | Darb Al-Tahrir 2026",
-    "field": "حكم محلّيّ",
-    "link": "https://t.me/darbaltahrir",
-    "via": "ذكرته محافظة الحسكة",
-    "day": "2026-12-03",
-    "what": "قناة تيليغرام"
-   }
-  ],
+  "added": [],
   "needs_reader": [],
   "seen_hosts": [
    "14.digital",
@@ -4064,6 +4083,7 @@
    "kids.sakat3sh.com",
    "kitabeye.com",
    "konzinfo.mfa.gov.hu",
+   "ksu-hub.zoom.us",
    "kudushilali.org",
    "kutaibashikhani.com",
    "lahjty.com",
@@ -4080,6 +4100,7 @@
    "mas.edu.sy",
    "master.studentapp.education-syria.com",
    "med.gov.sy",
+   "mediagate.sy",
    "mei.gov.sy",
    "metrobrazil.com",
    "mfa.bg",
@@ -4113,6 +4134,7 @@
    "mohalahmad.com",
    "mohammad-khayata.sy",
    "mohe.gov.sy",
+   "mohe.gov.sy-ar-media-center-details-825‏",
    "moi-mis.gov.sy",
    "moi-nc.gov.sy",
    "moi.gov.sy",
@@ -4130,6 +4152,7 @@
    "mosy.sy",
    "mot.gov.sy",
    "mots.gov.sy",
+   "move-syria.org",
    "mow.gov.sy",
    "msaaq.com",
    "mtn.com.sy",
@@ -4229,6 +4252,7 @@
    "sig-sy.com",
    "sirajsy.net",
    "siranapp.com",
+   "sisc.sy",
    "sitcp.gov.sy",
    "skills.gov.sy",
    "skratsh.com",
@@ -4486,20 +4510,12 @@
    "thaqafa_hama",
    "z_hama_z"
   ],
-  "day": "2026-12-03",
-  "week": "2026-W48",
-  "monthly": {
-   "day": "2026-11-27",
-   "tg_seen": 285,
-   "tg_sent": 2,
-   "fb_seen": 1513,
-   "fb_followed": 0,
-   "note": "7 صفحة نشطة اسمها اسم جهة ولم يصنّفها فيسبوك جهةً حكوميّة، فلم تُتابع"
-  },
+  "day": "2026-12-04",
+  "week": "2026-W49",
   "monthly_last": "2026-11-27",
   "inbox_done": [
    "2026-11-27"
   ],
-  "next_num": 8
+  "next_num": 9
  }
 }
