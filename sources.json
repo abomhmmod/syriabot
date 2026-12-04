@@ -778,6 +778,15 @@
    "hama": false,
    "radar": "2026-12-03",
    "unverified": true
+  },
+  {
+   "id": "alnaql_hama",
+   "name": "المديرية العامة للنقل في حماة",
+   "kind": "جهة رسميّة",
+   "tier": 1,
+   "hama": true,
+   "radar": "2026-12-04",
+   "unverified": true
   }
  ],
  "rss": [
@@ -812,6 +821,15 @@
    "tier": 3,
    "hama": false,
    "url": "https://www.enabbaladi.net/feed/"
+  },
+  {
+   "id": "alsouriya",
+   "name": "موقع قناة السورية الرسمي الذي يقدم محتوى اعلامي وطني جامع",
+   "kind": "جهة رسميّة",
+   "tier": 1,
+   "hama": false,
+   "url": "https://alsouriya.tv/feed/",
+   "radar": "2026-12-04"
   }
  ]
 }

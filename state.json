@@ -1,7 +1,7 @@
 {
  "cache": {
   "lirascope": {
-   "at": "2026-12-04T07:24+03:00",
+   "at": "2026-12-04T08:26+03:00",
    "data": {
     "market": {
      "AED": {
@@ -157,14 +157,14 @@
      "14K": 69.0,
      "18K": 92.0,
      "21K": 107.0,
-     "22K": 109.0,
+     "22K": 108.0,
      "24K": 122.5
     },
-    "usdt_usd": 0.99823924
+    "usdt_usd": 0.99809675
    }
   },
   "sptoday": {
-   "at": "2026-12-04T07:24+03:00",
+   "at": "2026-12-04T08:26+03:00",
    "data": {
     "market": {
      "USD": {
@@ -197,7 +197,7 @@
    }
   },
   "cbs": {
-   "at": "2026-12-04T07:24+03:00",
+   "at": "2026-12-04T08:26+03:00",
    "data": {
     "date": "2026-12-03",
     "rates": {
@@ -213,7 +213,7 @@
    }
   },
   "sytra": {
-   "at": "2026-12-04T07:24+03:00",
+   "at": "2026-12-04T08:26+03:00",
    "data": {
     "unit": "الليرة السورية الجديدة",
     "fuel": {
@@ -254,11 +254,11 @@
      "date": "2026-12-03",
      "page": "https://jihat.org/prices/usd"
     },
-    "generated_at": "2026-12-04T04:24:53+00:00"
+    "generated_at": "2026-12-04T05:26:33+00:00"
    }
   },
   "prayer": {
-   "at": "2026-12-04T07:24+03:00",
+   "at": "2026-12-04T08:29+03:00",
    "data": {
     "date": "2026-12-04",
     "method": "Ministry of Awqaf, Islamic Affairs and Holy Places, Jordan",
@@ -302,7 +302,7 @@
    }
   },
   "pma": {
-   "at": "2026-12-04T07:24+03:00",
+   "at": "2026-12-04T08:26+03:00",
    "data": {
     "at": "2026-12-03 12:51:10",
     "g24": {
@@ -375,7 +375,7 @@
       "sell_old": 45.0
      }
     },
-    "ounce": 3687.73999
+    "ounce": 3666.909912
    }
   }
  },
@@ -384,7 +384,7 @@
   "sptoday": 0,
   "cbs": 0,
   "sytra": 0,
-  "weather": 0,
+  "weather": 1,
   "prayer": 0,
   "wfp": 0,
   "pma": 0
@@ -1029,7 +1029,7 @@
   }
  },
  "started": true,
- "last_run": "2026-12-04T07:24:48+03:00",
+ "last_run": "2026-12-04T08:26:26+03:00",
  "news": {
   "tg": {
    "bunatmoad": 526,
@@ -1084,7 +1084,7 @@
    "syrmofj": 3904,
    "syrmoff": 10366,
    "syrsmot": 11880,
-   "alekhbariahsy": 243380,
+   "alekhbariahsy": 243381,
    "sana_gov": 193568,
    "alsouriyatv": 13236,
    "sypresidency": 2883,
@@ -1129,14 +1129,11 @@
    "hamachamber": 1773,
    "kahraba_hama": 2111,
    "barid_hama": 105,
-   "darbaltahrir": 22,
+   "darbaltahrir": 23,
    "spc_syr": 1833
   },
   "rss": {
    "sana": [
-    "https://sana.sy/?p=2649854",
-    "https://sana.sy/?p=2649851",
-    "https://sana.sy/?p=2649847",
     "https://sana.sy/?p=2649937",
     "https://sana.sy/?p=2649933",
     "https://sana.sy/?p=2649927",
@@ -1733,7 +1730,10 @@
     "https://sana.sy/?p=2653237",
     "https://sana.sy/?p=2653268",
     "https://sana.sy/?p=2653271",
-    "https://sana.sy/?p=2653279"
+    "https://sana.sy/?p=2653279",
+    "https://sana.sy/?p=2653289",
+    "https://sana.sy/?p=2653286",
+    "https://sana.sy/?p=2653283"
    ],
    "fedaa": [
     "https://fedaa.alwehda.gov.sy/?p=132104",
@@ -2705,7 +2705,7 @@
   "silver_buy": 235.0,
   "platinum_sell": 7050.0,
   "platinum_buy": 6550.0,
-  "ounce_usd": 3687.73999
+  "ounce_usd": 3666.909912
  },
  "extract": {
   "queue": [],
@@ -2761,30 +2761,6 @@
  "directory_day": "2026-12-04",
  "radar": {
   "pending": {
-   "1": {
-    "key": "tg:alnaql_hama",
-    "kind": "tg",
-    "value": "alnaql_hama",
-    "name": "المديرية العامة للنقل في حماة",
-    "field": "نقل",
-    "link": "https://t.me/alnaql_hama",
-    "via": "وجدها البحث الشهريّ في تيليغرام وتصف نفسها بالرسميّة",
-    "via_url": "https://t.me/alnaql_hama",
-    "desc": "القناة الرسمية للمديرية العامة للنقل في حماة",
-    "shown": 1
-   },
-   "2": {
-    "key": "site:alsouriya.tv",
-    "kind": "site",
-    "value": "alsouriya.tv",
-    "name": "موقع قناة السورية الرسمي الذي يقدم محتوى اعلامي وطني جامع",
-    "field": "تعليم وجامعات",
-    "link": "https://alsouriya.tv/",
-    "via": "ذكره خبرٌ من قناة السورية",
-    "via_url": "https://t.me/alsouriyatv/12918",
-    "desc": "",
-    "shown": 1
-   },
    "3": {
     "key": "site:syriannationalday.sy",
     "kind": "site",
@@ -2819,18 +2795,6 @@
     "via": "ذكرته صحيفة الفداء (حماة)",
     "via_url": "https://t.me/fedaa7/100162",
     "desc": "الحساب الرسمي لليوم الوطني السوري | عيد التحرير ٨ كانون الأول نحفظ ذاكرة الثورة، نحتفي بالنصر، ونبني معاً وطناً لجميع السوريين. syriannationalday.sy",
-    "shown": 1
-   },
-   "6": {
-    "key": "site:fscc-liberation-day.vercel.app",
-    "kind": "site",
-    "value": "fscc-liberation-day.vercel.app",
-    "name": "دليل العروض المقبولة | اتحاد غرف التجارة السورية",
-    "field": "اتّصالات ودليل",
-    "link": "https://fscc-liberation-day.vercel.app/",
-    "via": "ذكره خبرٌ من محافظة درعا",
-    "via_url": "https://t.me/daraagov1/10817",
-    "desc": "",
     "shown": 1
    },
    "7": {
@@ -3837,7 +3801,32 @@
    "site:zman-alosl-6de70265",
    "site:zyton-adab3a74"
   ],
-  "added": [],
+  "added": [
+   {
+    "name": "المديرية العامة للنقل في حماة",
+    "field": "نقل",
+    "link": "https://t.me/alnaql_hama",
+    "via": "بموافقتك",
+    "day": "2026-12-04",
+    "what": "قناة تيليغرام"
+   },
+   {
+    "name": "موقع قناة السورية الرسمي الذي يقدم محتوى اعلامي وطني جامع",
+    "field": "تعليم وجامعات",
+    "link": "https://alsouriya.tv/",
+    "via": "بموافقتك",
+    "day": "2026-12-04",
+    "what": "موقع"
+   },
+   {
+    "name": "دليل العروض المقبولة | اتحاد غرف التجارة السورية",
+    "field": "اتّصالات ودليل",
+    "link": "https://fscc-liberation-day.vercel.app/",
+    "via": "بموافقتك",
+    "day": "2026-12-04",
+    "what": "موقع"
+   }
+  ],
   "needs_reader": [],
   "seen_hosts": [
    "14.digital",
