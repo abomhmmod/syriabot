@@ -10,3 +10,4 @@ tools/discovery/monthly.log
 tools/discovery/monthly.lock
 tools/discovery/monthly/
 tools/discovery/tg_candidates.json
+secrets/
