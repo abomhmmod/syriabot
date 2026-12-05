@@ -1,7 +1,7 @@
 {
  "cache": {
   "lirascope": {
-   "at": "2026-12-05T07:15+03:00",
+   "at": "2026-12-05T08:18+03:00",
    "data": {
     "market": {
      "AED": {
@@ -160,11 +160,11 @@
      "22K": 112.0,
      "24K": 122.5
     },
-    "usdt_usd": 0.99809461
+    "usdt_usd": 0.99847291
    }
   },
   "sptoday": {
-   "at": "2026-12-05T07:15+03:00",
+   "at": "2026-12-05T08:18+03:00",
    "data": {
     "market": {
      "USD": {
@@ -197,7 +197,7 @@
    }
   },
   "cbs": {
-   "at": "2026-12-05T07:15+03:00",
+   "at": "2026-12-05T08:18+03:00",
    "data": {
     "date": "2026-12-03",
     "rates": {
@@ -213,7 +213,7 @@
    }
   },
   "sytra": {
-   "at": "2026-12-05T07:15+03:00",
+   "at": "2026-12-05T08:18+03:00",
    "data": {
     "unit": "الليرة السورية الجديدة",
     "fuel": {
@@ -254,11 +254,11 @@
      "date": "2026-12-03",
      "page": "https://jihat.org/prices/usd"
     },
-    "generated_at": "2026-12-05T04:15:15+00:00"
+    "generated_at": "2026-12-05T05:18:08+00:00"
    }
   },
   "prayer": {
-   "at": "2026-12-05T07:15+03:00",
+   "at": "2026-12-05T08:18+03:00",
    "data": {
     "date": "2026-12-05",
     "method": "Ministry of Awqaf, Islamic Affairs and Holy Places, Jordan",
@@ -278,7 +278,7 @@
    }
   },
   "weather": {
-   "at": "2026-12-05T07:15+03:00",
+   "at": "2026-12-05T08:18+03:00",
    "data": {
     "now": 7.0,
     "days": [
@@ -302,7 +302,7 @@
    }
   },
   "pma": {
-   "at": "2026-12-05T07:15+03:00",
+   "at": "2026-12-05T08:18+03:00",
    "data": {
     "at": "2026-12-03 12:51:10",
     "g24": {
@@ -1041,7 +1041,7 @@
   }
  },
  "started": true,
- "last_run": "2026-12-05T07:15:09+03:00",
+ "last_run": "2026-12-05T08:18:02+03:00",
  "news": {
   "tg": {
    "bunatmoad": 526,
@@ -1141,14 +1141,12 @@
    "hamachamber": 1773,
    "kahraba_hama": 2111,
    "barid_hama": 105,
-   "darbaltahrir": 23,
+   "darbaltahrir": 24,
    "spc_syr": 1833,
    "alnaql_hama": 498
   },
   "rss": {
    "sana": [
-    "https://sana.sy/?p=2650860",
-    "https://sana.sy/?p=2650850",
     "https://sana.sy/?p=2650855",
     "https://sana.sy/?p=2650536",
     "https://sana.sy/?p=2650851",
@@ -1746,7 +1744,9 @@
     "https://sana.sy/?p=2653990",
     "https://sana.sy/?p=2654004",
     "https://sana.sy/?p=2654000",
-    "https://sana.sy/?p=2654007"
+    "https://sana.sy/?p=2654007",
+    "https://sana.sy/?p=2654017",
+    "https://sana.sy/?p=2654014"
    ],
    "fedaa": [
     "https://fedaa.alwehda.gov.sy/?p=132104",
